@@ -11,3 +11,6 @@ nav:
       - Scope: 01-project/scope.md
   - Architecture:
       - Hardware Constraints: 02-architecture/hardware-constraints.md
+      - Enterprise Architecture: 02-architecture/architecture-overview.md
+      - VirtualBox Networking & VLANs: 02-architecture/virtualbox-networking.md
+      - Network Topology & IP Plan: 02-architecture/network-topology-and-ip-plan.md
