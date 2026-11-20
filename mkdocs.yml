@@ -1,1 +1,13 @@
+site_name: AMK Enterprise Cybersecurity Lab
+repo_name: amk-enterprise-cybersecurity-lab
+theme:
+  name: material
 
+nav:
+  - Home: index.md
+  - Project:
+      - Project Charter: 01-project/project-charter.md
+      - Objectives: 01-project/objectives.md
+      - Scope: 01-project/scope.md
+  - Architecture:
+      - Hardware Constraints: 02-architecture/hardware-constraints.md
