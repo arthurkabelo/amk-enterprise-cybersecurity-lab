@@ -14,3 +14,8 @@ nav:
       - Enterprise Architecture: 02-architecture/architecture-overview.md
       - VirtualBox Networking & VLANs: 02-architecture/virtualbox-networking.md
       - Network Topology & IP Plan: 02-architecture/network-topology-and-ip-plan.md
+      - Asset Inventory: 02-architecture/asset-inventory.md
+  - Network Infrastructure:
+      - Phase 2 Networking Plan: 03-infrastructure/phase2-networking-plan.md
+  - Operations:
+      - Baseline Snapshots & Git Workflow: 09-operations/baseline-snapshots-and-git.md
