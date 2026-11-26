@@ -17,3 +17,13 @@ Maintain the project in GitHub (`amk-enterprise-cybersecurity-lab`) with:
 - Use `.gitignore` to exclude VM disk images, VirtualBox state files, build output (`site/`), and temporary artifacts.
 - **Never commit secrets:** No passwords, private keys, certificates/keys, API tokens, or raw credential files.
 - Commit in focused increments with clear messages and tag completed milestones (e.g., `v0.1-phase1`).
+
+## Baseline Snapshot Log (`snap-00-clean-baseline`)
+
+| VM Name | Snapshot Name | VM State at Capture | Date (YYYY-MM-DD) | Purpose / Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| OPNsense-FW | `snap-00-clean-baseline` | Powered Off | 2026-11-27 | Clean install before VirtualBox NIC/interface setup |
+| Windows-Server-2025 | `snap-00-clean-baseline` | Powered Off | 2026-11-27 | Clean install before AD DS / DNS / GPO configuration |
+| Ubuntu-Server | `snap-00-clean-baseline` | Powered Off | 2026-11-27 | Clean install before hardening and services |
+| Kali-Linux | `snap-00-clean-baseline` | Powered Off | 2026-11-27 | Clean install before network/testing setup |
+| Windows-client | `snap-00-clean-baseline` | Powered Off | 2026-11-27 | Clean install before domain join and client testing |
