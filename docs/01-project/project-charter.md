@@ -1,84 +1,79 @@
 # Project Charter: AMK Enterprise Cybersecurity Lab
 
 ## 1. Project Overview
-The **AMK Enterprise Cybersecurity Lab** is a long-term, practical infrastructure engineering and cybersecurity laboratory designed to simulate the IT environment of a medium-sized organisation. Rather than treating tools or operating systems as isolated tutorials, the lab focuses on designing, deploying, configuring, securing, monitoring, testing, troubleshooting, and documenting an interconnected enterprise environment.
 
-Developed alongside Cybersecurity programme at Botho University Botswana, this project serves both as a structured hands-on learning environment and as a technical portfolio demonstrating real-world systems administration, networking, defensive engineering, and controlled offensive security skills.
+The **AMK Enterprise Cybersecurity Lab** is a long-term infrastructure engineering and cybersecurity laboratory simulating the IT environment of a medium-sized organisation. It focuses on designing, deploying, configuring, securing, monitoring, testing, troubleshooting, and documenting an interconnected enterprise environment.
 
 ## 2. Business Scenario
-The lab models **AMK Technologies**, a fictional medium-sized organisation operating internal business services and departmental workflows across functional units such as:
-- **IT**
-- **Human Resources (HR)**
-- **Finance**
-- **Operations**
-- **Management**
 
-The environment supports centralized identity and access management, internal file and web/database services, network segmentation and firewall enforcement, centralized security monitoring, and structured incident/vulnerability workflows all within a safe, isolated virtual lab.
+The lab models **AMK Technologies**, a fictional medium-sized organisation with IT, Human Resources, Finance, Operations, and Management departments. The environment supports centralized identity and access management, internal services, network segmentation, centralized monitoring, and controlled security validation.
 
 ## 3. Objectives
-- **Build a coherent enterprise architecture:** Connect network routing/firewalling, identity services, Linux/database workloads, client endpoints, security monitoring, and security testing into a unified lab.
-- **Learn operations:** Understand why technologies exist, how they work internally, how they interact, how they fail, and how to configure, validate, and secure them.
-- **Apply disciplines:** Practice changing records, baseline snapshots, independent backups and restoration testing, least privilege, and defense in depth.
-- **Connect offense and defense:** Execute authorized security assessments from Kali Linux and trace their root causes, logs, detections, and remediations across the infrastructure.
-- **Produce portfolio-grade documentation:** Maintain version-controlled Markdown documentation (published via MkDocs Material), diagrams, configurations, scripts, and test evidence.
+
+- Build a coherent architecture connecting routing/firewalling, identity, Linux/database workloads, endpoints, monitoring, and security testing.
+- Learn operational systems engineering and apply change control, snapshots, independent backups, and restoration testing.
+- Connect authorized offensive testing with defensive log analysis and remediation.
+- Produce portfolio-grade documentation, diagrams, sanitized configurations, and test evidence.
 
 ## 4. Scope
 
-### In Scope (Core & Staged)
-- **Network Infrastructure (OPNsense):** WAN/LAN setup, routing, subnetting, network segmentation (proposed VLANs 10–60 mapped to `10.10.10.0/24`–`10.10.60.0/24` via VirtualBox Internal Networks initially, with 802.1Q VLANs evaluated where appropriate), DHCP, DNS integration, NAT, stateful firewall rules, VPN connectivity, traffic monitoring, and firewall logging.
-- **Windows Enterprise Infrastructure (Windows Server 2025 & Windows 11):** AD DS, domain controller promotion, AD-integrated DNS, DHCP, OUs, users/groups, RBAC, Group Policy Objects (GPOs), Windows Firewall, PowerShell administration, event logging/auditing, and file/print sharing.
-- **Linux Enterprise Infrastructure (Ubuntu Server):** OpenSSH and SSH key authentication, SFTP, Nginx, Samba, UFW/host firewalling, system logging, file permissions/ownership, user/group management, service hardening, scheduled maintenance, backups, and optional AD integration.
-- **Database Infrastructure (MariaDB):** Relational schema design (`amk_corporate` with tables such as `Employees`, `Departments`, `Assets`, `Applications`, `Access_Logs`, and `Tickets`), primary/foreign keys, SQL queries/joins/indexing, users/roles/least-privilege access, authentication vs. authorization vs. application-level access control, SQL injection defense, backups, and recovery.
-- **Security Monitoring & Logging:** Evaluation of Wazuh resource requirements and staged deployment for endpoint agents, Windows/Linux log collection, File Integrity Monitoring (FIM), configuration assessment, vulnerability detection, alert investigation, and OPNsense log forwarding.
-- **Offensive Security & Penetration Testing (Kali Linux):** Controlled assessments against isolated targets (such as Metasploitable 2 or OWASP Juice Shop) following a 9-step methodology paired with defensive log analysis and remediation.
+### In Scope
+
+- **Network Infrastructure (OPNsense):** WAN via VirtualBox NAT; six routed zones using six separate VirtualBox Internal Networks initially; proposed logical zone IDs 10–60 and subnets `10.10.10.0/24`–`10.10.60.0/24`; DHCP, DNS integration, NAT, firewall rules, VPN, traffic monitoring, and logging. 802.1Q VLAN trunking is a later learning exercise.
+- **Windows Enterprise Infrastructure:** AD DS, AD-integrated DNS, OUs, users/groups, RBAC, GPOs, Windows Firewall, PowerShell, auditing, and file/print services. Windows DHCP is a later optional scope-migration exercise.
+- **Linux Infrastructure:** OpenSSH/SFTP, Nginx, Samba, UFW, logging, permissions, hardening, backups, and optional AD integration.
+- **Database Infrastructure:** MariaDB relational schema `amk_corporate`, least-privilege roles, SQL injection defenses, backup and recovery.
+- **Security Monitoring:** Evaluate and stage Wazuh for event collection, FIM, configuration assessment, and alert investigation.
+- **Offensive Security:** Authorized assessments from Kali against isolated targets, paired with defensive log analysis and remediation.
 
 ### Out of Scope / Guardrails
-- Unauthorized scanning, probing, or attacks against systems outside the isolated lab or exposed to home/public networks.
+
+- Unauthorized testing outside the isolated lab.
+- Exposing vulnerable targets to home/public networks.
 - Running the entire multi-VM stack and heavy monitoring tools simultaneously on constrained laptop hardware.
-- Treating VirtualBox simulation as equivalent to production enterprise hardware without noting differences.
+- Treating VirtualBox simulation as equivalent to production hardware.
 
-## 5. Architecture
+## 5. Prepared Virtual Machines
 
-### Prepared VirtualBox Virtual Machines
-| Virtual Machine         | Primary Purpose                                                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **OPNsense Firewall**   | Routing, firewalling, NAT, DHCP/DNS, network segmentation/isolation, VPN, and traffic/firewall logging                         |
-| **Windows Server 2025** | Active Directory Domain Services (AD DS), AD-integrated DNS, DHCP, OUs, GPOs, identity/access management, and Windows auditing |
-| **Ubuntu Server**       | Internal Linux services (OpenSSH/SFTP, Nginx, Samba, MariaDB), host firewalling, logging, backups, and service hardening       |
-| **Windows 11**          | Domain-joined enterprise client workstation for testing authentication, GPOs, RBAC, and internal services                      |
-| **Kali Linux**          | Controlled reconnaissance, scanning, enumeration, vulnerability validation, exploitation testing, and traffic analysis         |
+| Virtual Machine | Primary Purpose |
+|---|---|
+| OPNsense Firewall | Routing, NAT, DHCP, firewall segmentation, DNS integration, VPN, logging |
+| Windows Server 2025 | AD DS, AD-integrated DNS, later optional DHCP, OUs, GPOs, identity/access management, auditing |
+| Ubuntu Server | SSH/SFTP, Nginx, Samba, MariaDB, logging, backups, hardening |
+| Windows 11 | Enterprise client endpoint and domain/GPO validation |
+| Kali Linux | Controlled reconnaissance, scanning, vulnerability validation, exploitation testing, packet analysis |
 
-### Staged / Optional Additions
-- **Isolated Vulnerable Targets:** Deployed only when needed in an isolated network segment (e.g., Metasploitable 2, OWASP Juice Shop).
-- **Security Monitoring (Wazuh):** Evaluated and deployed when memory/CPU headroom supports it; **Security Onion** is only a later optional consideration if justified and feasible.
-- **Additional Domain Controller:** Optional later addition to explore replication and redundancy if hardware resources allow.
+## 6. Network Architecture
 
-## 6. Security Objectives
-- **Least Privilege & RBAC:** Restrict user, administrative, Linux, and database (`MariaDB`) privileges strictly to job/service requirements.
-- **Defense in Depth & Segmentation:** Combine network isolation, stateful OPNsense firewall rules, host firewalls (Windows Firewall / UFW), and hardened service configurations.
-- **Secure Authentication & Hardening:** Enforce strong authentication (including SSH keys), reduce attack surface by disabling unnecessary services, and apply updates/hardening baselines.
-- **Auditing & Incident Response:** Enable Windows, Linux, database, and firewall logging, trace events, document investigations and remediations.
-- **Safe Lab Hygiene:** Keep vulnerable/test systems strictly isolated from external networks.
+The authoritative initial design is one OPNsense WAN adapter on VirtualBox NAT and six internal-facing OPNsense adapters, each connected to a distinct VirtualBox Internal Network: `AMK-IT-MGMT`, `AMK-EMPLOYEES`, `AMK-SERVERS`, `AMK-DMZ`, `AMK-MONITORING`, and `AMK-SECURITY-LAB`.
 
-## 7. Constraints
-- **CPU:** Intel Core i3-1005G1 (limited cores/threads; requires conservative vCPU allocation and avoiding heavy concurrent workloads).
-- **RAM:** 12 GB total system RAM (host OS + VirtualBox overhead limits concurrent VMs; requires staged VM startup, careful RAM sizing, and realistic evaluation of memory-heavy monitoring tools).
-- **GPU:** Intel UHD integrated graphics (keep VM display/acceleration settings modest).
-- **Storage:** ~500 GB SSD (requires lean disk sizing, snapshot cleanup, and avoiding bloated/unnecessary VMs).
-- **Virtualization Platform:** Oracle VirtualBox (requires designing around VirtualBox networking modes—NAT, NAT Network, Bridged, Host-Only, Internal Network—and 802.1Q VLAN behavior).
-- **Budget:** Student/self-funded lab environment (favor open-source/free/evaluation software and efficient resource use).
+The corresponding logical zone IDs and subnets are 10/`10.10.10.0/24`, 20/`10.10.20.0/24`, 30/`10.10.30.0/24`, 40/`10.10.40.0/24`, 50/`10.10.50.0/24`, and 60/`10.10.60.0/24`. These are separate Layer-2 networks, not an 802.1Q trunk. See [Network Topology & IP Plan](../02-architecture/network-topology-and-ip-plan.md).
 
-## 8. Deliverables
-- **Repository & Documentation Site:** GitHub repository (`amk-enterprise-cybersecurity-lab`) structured with Markdown docs and **MkDocs Material**.
-- **Diagrams:** Architecture and network topology diagrams created in **diagrams.net** (`diagrams/`).
-- **Configurations, Scripts & SQL:** Sanitized configuration files (`configs/`), automation/admin scripts (`scripts/`), and database schemas/queries (`database/`).
-- **Testing, Evidence & Reports:** Validation results, troubleshooting notes, sanitized test evidence (`evidence/`), vulnerability/incident/remediation reports (`reports/`), and **YouTube** technical walkthroughs/demonstrations where appropriate.
+## 7. DHCP and DNS Design
 
-## 9. Success Criteria
-The project succeeds when demonstrated by verifiable lab work and documentation that:
-1. The enterprise network topology, IP plan, segmentation, and OPNsense firewall policies work and pass Kali/endpoint access tests.
-2. Windows Server 2025 runs AD DS, DNS, OUs, RBAC, auditing, and GPOs with Windows 11 domain-joined and policy-enforced.
-3. Ubuntu Server delivers hardened services (SSH/SFTP, Nginx, Samba) and hosts MariaDB (`amk_corporate`) with least-privilege access.
-4. Security monitoring (Wazuh) and firewall/system logs support alert investigation and incident documentation.
-5. Controlled penetration tests on isolated targets are executed, analyzed defensively, remediated, retested, and reported.
-6. Backup, snapshot, and restoration procedures are tested and verified, with complete, secret-free documentation published in GitHub/MkDocs.v
+OPNsense provides initial DHCP scopes and routing/firewall enforcement. Windows Server 2025 provides AD-integrated DNS after domain services are deployed. Windows DHCP is not enabled initially; selected scopes may be migrated later as a separate exercise. DNS forwarding must avoid loops between OPNsense and Windows DNS.
+
+## 8. Constraints
+
+- Intel Core i3-1005G1 (2 cores / 4 threads); allocate vCPU conservatively.
+- 12 GB RAM; run VMs in stages and evaluate monitoring stack capacity.
+- Intel UHD integrated graphics.
+- ~500 GB SSD; monitor disk/snapshot growth.
+- Oracle VirtualBox networking constraints.
+- Student/self-funded environment; prioritize free/open-source tools.
+
+## 9. Deliverables
+
+- GitHub repository and MkDocs Material documentation.
+- Editable diagrams.net sources and rendered diagrams.
+- Sanitized configurations, scripts, SQL, tests, evidence, and reports.
+- Snapshot records, independent backups, and restoration test evidence.
+
+## 10. Success Criteria
+
+1. Network topology, IP plan, segmentation, and OPNsense firewall policies work and pass endpoint/security-lab tests.
+2. Windows Server 2025 AD DS, DNS, OUs, RBAC, auditing, and GPOs work with a domain-joined Windows 11 client.
+3. Ubuntu Server delivers hardened services and MariaDB `amk_corporate` operates with least-privilege access.
+4. Security monitoring and firewall/system logs support alert investigation and incident documentation.
+5. Controlled penetration tests are executed, analyzed defensively, remediated, retested, and reported.
+6. Independent backups and restoration are tested, with secret-free GitHub/MkDocs documentation complete.
