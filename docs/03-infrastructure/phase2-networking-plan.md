@@ -3,7 +3,7 @@
 > **Current State:** Phase 2 is planned next after completing Phase 1 foundation artifacts, baseline snapshots, and the initial `diagrams.net` topology. No Phase 2 firewall rules, DHCP scopes, or DNS forwarding settings are assumed active yet.
 
 ## 1. Objective
-Establish working, segmented network connectivity and core network services through **OPNsense** across VirtualBox internal networks (with 802.1Q VLANs evaluated where technically appropriate later).
+Establish working, segmented network connectivity and core network services through **OPNsense** across VirtualBox internal networks.
 
 ## 2. Planned Tasks
 1. **OPNsense Interfaces:** Assign and verify WAN (NAT for outbound/updates) and initial LAN/segment interfaces in VirtualBox and OPNsense.
