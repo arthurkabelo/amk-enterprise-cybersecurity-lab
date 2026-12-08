@@ -1,7 +1,7 @@
 # Project Objectives
 
 ## 1. Core Purpose
-The **AMK Enterprise Cybersecurity Lab** is designed to build practical, end-to-end competence in enterprise infrastructure engineering, systems administration, network security, monitoring, and controlled offensive testing—simulated for **AMK Technologies**.
+The **AMK Enterprise Cybersecurity Lab** is designed to build practical, end-to-end competence in enterprise infrastructure engineering, systems administration, network security, monitoring, and controlled offensive testing-simulated for **AMK Technologies**.
 
 Rather than treating tools as isolated one-off exercises, each component is planned, configured, validated, hardened, documented, and tied back to real-world operational and security principles.
 
@@ -19,7 +19,7 @@ Rather than treating tools as isolated one-off exercises, each component is plan
 - **Portfolio-Grade Documentation:** Maintain clean Markdown documentation in GitHub (`amk-enterprise-cybersecurity-lab`) published with **MkDocs Material**, paired with **diagrams.net** diagrams, sanitized configs/scripts/SQL, test evidence, reports, and selected **YouTube** demonstrations.
 
 ## 4. Alignment with Project Success Criteria
-Progress toward these objectives is measured against actual implemented evidence across the 15 success criteria in the [Project Charter](project-charter.md):
+Progress toward these objectives is measured against implemented evidence with success criteria in the [Project Charter](project-charter.md):
 1. Network architecture, segmentation, and OPNsense firewall policies tested and verified.
 2. Windows Server 2025 AD DS, DNS, OUs, RBAC, auditing, and GPOs working with Windows 11 joined.
 3. Hardened Ubuntu Server services and least-privilege MariaDB (`amk_corporate`) operational.
