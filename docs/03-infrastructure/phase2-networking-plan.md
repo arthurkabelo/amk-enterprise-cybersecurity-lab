@@ -1,4 +1,4 @@
-# Phase 2 Blueprint — Networking & Infrastructure
+# Phase 2 Blueprint - Networking & Infrastructure
 
 > **Current State:** Phase 2 is planned next after completing Phase 1 foundation artifacts, baseline snapshots, and the initial `diagrams.net` topology. No Phase 2 firewall rules, DHCP scopes, or DNS forwarding settings are assumed active yet.
 
@@ -14,7 +14,7 @@ Establish working, segmented network connectivity and core network services thro
 6. **Validation & Traffic Analysis:** Test reachability, routing, open ports/services, and wire behavior using `ping`, `traceroute`, `Nmap`, and `Wireshark`, inspecting OPNsense logs alongside results.
 
 ## 3. Expected Phase 2 Deliverables
-- Functional segmented network topology documented in `diagrams/` and `docs/03-network-infrastructure/`
+- Functional segmented network topology documented in `diagrams/` and `docs/03-infrastructure/`
 - Firewall rule documentation and change records
 - Connectivity and port/service test results (with expected vs. actual outcomes and log observations)
 - Sanitized packet captures / evidence demonstrating network and firewall behavior
