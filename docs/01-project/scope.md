@@ -9,7 +9,7 @@ This lab simulates **AMK Technologies** across seven sequential phases (Phase 1 
 - **Windows 11**
 
 ### Core Technical Scope
-- **Networking (`03-network-infrastructure`):** WAN/LAN setup, routing, subnetting, proposed network zones (`10.10.10.0/24`–`10.10.60.0/24` for VLANs 10–60), VirtualBox Internal Networks initially (with 802.1Q VLAN trunking evaluated later where appropriate), DHCP, DNS integration, NAT, stateful firewall rules, VPN, traffic monitoring, and firewall logging.
+- **Networking (`03-infrastructure`):** WAN/LAN setup, routing, subnetting, proposed network zones (`10.10.10.0/24`–`10.10.60.0/24` for VLANs 10–60), VirtualBox Internal Networks initially (with 802.1Q VLAN trunking evaluated later where appropriate), DHCP, DNS integration, NAT, stateful firewall rules, VPN, traffic monitoring, and firewall logging.
 - **Active Directory & Windows (`04-active-directory`):** AD DS, domain controller setup, AD-integrated DNS, DHCP, OUs, departmental structure (IT, Human Resources, Finance, Operations, Management), users/groups, RBAC, GPOs, Windows Firewall, PowerShell administration, event logging/auditing, and file/print sharing.
 - **Linux Services (`05-linux-services`):** OpenSSH (key-based auth), SFTP, Nginx, Samba, UFW/host firewalling, system logging, permissions/ownership, user/group management, service hardening, scheduled maintenance, backups, and optional AD integration.
 - **Databases (`06-databases`):** MariaDB and the `amk_corporate` schema (`Employees`, `Departments`, `Assets`, `Applications`, `Access_Logs`, `Tickets`), relational modeling, queries/joins/indexes, users/roles/privileges, authentication vs. authorization vs. application-level access control, SQL injection mitigation, backups, and recovery.
