@@ -1,38 +1,29 @@
-# amk-enterprise-cybersecurity-lab
 # AMK Enterprise Cybersecurity Lab
 
-Practical infrastructure engineering, systems administration, network security, monitoring, and controlled security testing portfolio simulating **AMK Technologies**—a medium-sized organisation.
+Practical infrastructure engineering, systems administration, network security, monitoring, and controlled security testing portfolio simulating **AMK Technologies**, a fictional medium-sized organisation.
 
-Built in **Oracle VirtualBox** on a single laptop (**Intel Core i3-1005G1**, **12 GB RAM**, **Intel UHD** graphics, **~500 GB SSD**) alongside cybersecurity studies at Botho University, this project emphasizes engineering fundamentals, staged VM operation, defensive visibility, and honest documentation of current progress versus planned phases.
-
----
+Built in Oracle VirtualBox on a laptop with an Intel Core i3-1005G1, 12 GB RAM, Intel UHD graphics, and ~500 GB SSD. The project emphasizes staged VM operation, defensive visibility, and accurate distinction between planned, configured, and verified infrastructure.
 
 ## Current Status & Environment
 
-- **Current Phase:** Phase 1 — Project Foundation & Architecture (charter, documentation structure, topology/IP planning, VirtualBox networking, baseline snapshots, and initial OPNsense bring-up).
-- **Home / Host Network:** `192.168.1.0/24` (`255.255.255.0`) — kept isolated from lab traffic and never exposed to vulnerable test targets.
-- **Prepared VirtualBox VMs (Clean Installs):**
-  - **OPNsense Firewall:** Routing, NAT, DHCP/DNS, network segmentation/isolation, stateful firewalling, VPN, and logging.
-  - **Windows Server 2025:** Active Directory Domain Services (AD DS), AD-integrated DNS, DHCP, OUs, RBAC, Group Policy Objects (GPOs), Windows Firewall, PowerShell, and auditing.
-  - **Ubuntu Server:** OpenSSH (key-based auth), SFTP, Nginx, Samba, UFW, logging, backups, service hardening, and **MariaDB** (`amk_corporate`).
-  - **Windows 11:** Domain-joined enterprise client workstation for testing authentication, GPOs, RBAC, and internal services.
-  - **Kali Linux:** Controlled reconnaissance, scanning, enumeration, vulnerability validation, exploitation testing, and packet analysis.
+- **Current phase:** Phase 1 — architecture and documentation corrections are in progress; Phase 2 network deployment has not yet been verified.
+- **Home LAN:** `192.168.1.0/24`. No lab VM should be bridged to this network.
+- **Prepared VMs:** OPNsense Firewall, Windows Server 2025, Ubuntu Server, Windows 11, and Kali Linux.
+- **Observed VirtualBox baseline:** OPNsense Adapter 1 uses NAT and Adapter 2 uses Internal Network `intnet`. Each of the other four VMs has Adapter 1 on the same `intnet`. This is currently one shared Layer-2 segment, not six isolated zones.
+- **Target network design:** OPNsense WAN on VirtualBox NAT plus six OPNsense interfaces, each attached to a separate VirtualBox Internal Network. The design is documented but must still be implemented and validated.
+- **DHCP/DNS target:** OPNsense provides initial DHCP; Windows Server 2025 provides AD-integrated DNS after AD deployment. Windows DHCP is deferred as a later scope-migration exercise.
 
-> **Hardware & Staged Operation Rule:** With **12 GB RAM** and **2 cores / 4 threads**, VMs are **not** all booted simultaneously. Workloads and monitoring tools (such as **Wazuh**, when hardware headroom permits) are staged per phase, and VM snapshots are paired with independent backups and restore tests.
-
----
+> With 12 GB RAM and a 2-core / 4-thread CPU, VMs and monitoring workloads are staged rather than run simultaneously. Snapshots are paired with independent backups and restore tests.
 
 ## Planned Implementation Phases
 
-1. **Phase 1 — Project Foundation & Architecture:** Charter, requirements, inventory, `diagrams.net` topology, IP/segmentation plan (`10.10.10.0/24`–`10.10.60.0/24` proposed for VLANs 10–60), VirtualBox network setup, baseline snapshots, and GitHub/MkDocs setup.
-2. **Phase 2 — Network Infrastructure:** OPNsense WAN/LAN and segment routing, DHCP/DNS, NAT, stateful inter-zone firewall rules, SSH access, and validation with `ping`, `traceroute`, `Nmap`, and `Wireshark`.
-3. **Phase 3 — Windows Enterprise Infrastructure:** AD DS promotion, DNS, departmental OUs (IT, HR, Finance, Operations, Management), users/groups, RBAC, GPOs, Windows 11 domain join, auditing, and PowerShell.
-4. **Phase 4 — Linux Infrastructure & Databases:** Hardened Ubuntu Server services (SSH/SFTP, Nginx, Samba) and MariaDB (`amk_corporate` schema with least-privilege access, backups, and recovery).
-5. **Phase 5 — Security Monitoring:** Resource evaluation and staged Wazuh deployment for Windows/Linux/firewall log collection, FIM, configuration/vulnerability checks, and alert investigation.
-6. **Phase 6 — Security Assessment:** Scoped, authorized testing from Kali Linux against isolated targets (e.g., Metasploitable 2 or OWASP Juice Shop), paired with log analysis, remediation, and retesting.
-7. **Phase 7 — Enterprise Hardening & Operational Maturity:** Firewall/privilege/AD/Linux/database audits, independent backup and restore testing, incident response procedures, and final assessment.
-
----
+1. **Phase 1 — Foundation & Architecture:** Charter, requirements, inventory, topology/IP plan, VirtualBox network design, baseline snapshots, and GitHub/MkDocs.
+2. **Phase 2 — Network Infrastructure:** OPNsense WAN, six internal zones, interface assignment, routing, DHCP/DNS, NAT, firewall policies, and validation.
+3. **Phase 3 — Windows Enterprise Infrastructure:** AD DS, DNS, OUs, users/groups, RBAC, GPOs, Windows 11 domain join, auditing, and PowerShell.
+4. **Phase 4 — Linux Infrastructure & Databases:** Ubuntu SSH/SFTP, Nginx, Samba, and MariaDB `amk_corporate`.
+5. **Phase 5 — Security Monitoring:** Resource evaluation and staged Wazuh deployment.
+6. **Phase 6 — Security Assessment:** Authorized Kali testing against isolated targets, log analysis, remediation, and retesting.
+7. **Phase 7 — Hardening & Operational Maturity:** Audits, independent backups, restore testing, incident response, and final assessment.
 
 ## Repository Structure
 
@@ -44,7 +35,7 @@ amk-enterprise-cybersecurity-lab/
 │   ├── index.md
 │   ├── 01-project/
 │   ├── 02-architecture/
-│   ├── 03-network-infrastructure/
+│   ├── 03-infrastructure/
 │   ├── 04-active-directory/
 │   ├── 05-linux-services/
 │   ├── 06-databases/
@@ -58,3 +49,14 @@ amk-enterprise-cybersecurity-lab/
 ├── tests/
 ├── evidence/
 └── reports/
+```
+
+## Key Architecture Documents
+
+- [Network Topology & IP Plan](docs/02-architecture/network-topology-and-ip-plan.md)
+- [VirtualBox Networking & VLAN Concepts](docs/02-architecture/virtualbox-networking.md)
+- [Asset Inventory](docs/02-architecture/asset-inventory.md)
+- [Phase 2 Networking Plan](docs/03-infrastructure/phase2-networking-plan.md)
+- [Baseline Snapshots & Git Workflow](docs/09-operations/baseline-snapshots-and-git.md)
+
+**Progress rule:** A topology drawing or plan is not implementation evidence. Record actual VirtualBox adapters, MAC addresses, OPNsense interface assignments, configuration, and test results before marking a network milestone complete.
