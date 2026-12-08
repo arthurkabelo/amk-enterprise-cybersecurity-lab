@@ -7,6 +7,7 @@ nav:
   - Home: index.md
   - Project:
       - Project Charter: 01-project/project-charter.md
+      - Business Requirements: 01-project/business-requirements.md
       - Objectives: 01-project/objectives.md
       - Scope: 01-project/scope.md
   - Architecture:
