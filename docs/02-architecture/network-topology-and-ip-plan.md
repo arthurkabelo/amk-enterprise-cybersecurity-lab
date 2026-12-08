@@ -77,6 +77,9 @@ That is **one shared Layer-2 segment**, not six isolated segments. It is a basel
 
 - Editable source: [AMK Enterprise Network Topology](../../diagrams/amk-enterprise-network-topology.drawio).
 - Rendered diagram: [AMK Enterprise Network Topology (SVG)](amk-enterprise-network-topology.svg).
+
+![AMK Technologies target network topology](amk-enterprise-network-topology.svg)
 - Diagram is a target-state design; do not interpret it as proof that the adapters or interfaces have been configured.
+- The older `diagrams/network topology (simplified).drawio` artifact is a previous simplified draft; use the new `amk-enterprise-network-topology.drawio` as the authoritative editable source.
 - Record actual adapter attachment, MAC address, OPNsense interface name, assigned IP, and validation evidence during Phase 2.
 - Keep vulnerable targets isolated from `192.168.1.0/24`.
