@@ -1,6 +1,6 @@
 # Phase 2 Blueprint — Networking & Infrastructure
 
-> **Entry condition:** Phase 1 documents the target architecture. The VirtualBox baseline is still one shared Internal Network named `intnet`; Phase 2 must implement and verify the segmented target design. Do not treat the diagram as proof of deployment.
+> **Entry status:** Phase 1 architecture is documented. The supplied MAC inventory identifies OPNsense Adapter 1 (NAT) and Adapter 2 (Internal Network) only; five additional OPNsense internal NICs are required for the six-zone design. Phase 2 must implement and verify the segmented target design. Do not treat the diagram as proof of deployment.
 
 ## 1. Objective
 
@@ -20,7 +20,18 @@ Implement six routed network zones using OPNsense, with one VirtualBox NAT WAN a
 4. Configure OPNsense Adapters 2–7 as Internal Network, one per name in the order in the topology/IP plan.
 5. Move Windows Server 2025 and Ubuntu Server to `AMK-SERVERS`; Windows 11 to `AMK-EMPLOYEES`; Kali to `AMK-SECURITY-LAB`.
 6. Do not bridge any lab VM to the physical home LAN. Do not use a VirtualBox NAT Network for these six zones.
-7. Record each OPNsense adapter's MAC address.
+7. Record each OPNsense adapter's MAC address. Supplied MACs so far: Adapter 1 `08:00:27:D9:B9:23` (NAT), Adapter 2 `08:00:27:FB:A7:3F` (Internal Network). Adapters 3–7 are pending.
+8. Record endpoint MACs: Windows Server `08:00:27:EB:9C:CD`; Ubuntu `08:00:27:C4:76:FC`; Windows 11 `08:00:27:D3:61:78`; Kali `08:00:27:5A:87:BC`.
+9. Confirm the exact Internal Network name shown in each endpoint's VirtualBox settings. Do not assume it from the MAC address or intended zone.
+
+### 2.1 Acceptance Criteria
+
+- [ ] Six exact Internal Network names exist.
+- [ ] OPNsense Adapters 1–7 are configured as NAT + six separate Internal Networks.
+- [ ] MAC addresses and attachment names are recorded for all seven OPNsense adapters.
+- [ ] Windows Server and Ubuntu are on `AMK-SERVERS`; Windows 11 on `AMK-EMPLOYEES`; Kali on `AMK-SECURITY-LAB`.
+- [ ] No lab endpoint is bridged to the home LAN.
+- [ ] Adapter settings screenshots are saved under `evidence/phase2/virtualbox/`.
 
 ## 3. Change 2.2 — Assign and identify OPNsense interfaces
 
@@ -69,7 +80,11 @@ For every zone, record expected and actual results:
 
 Use `ipconfig /all`, `ip addr`, `ip route`, `nslookup`, `ping`, `traceroute` / `tracert`, `Nmap`, OPNsense firewall logs, and Wireshark as appropriate. Capture sanitized evidence and record the configuration change.
 
-## 7. Deliverables
+## 7. Change 2.7 — Document the Implemented Network
+
+Record the actual VirtualBox adapter number, attachment type, exact Internal Network name, MAC address, OPNsense interface name, IP address, link state, and validation result. Store sanitized screenshots and test outputs under `evidence/phase2/`. Update the topology to show actual state only after it has been verified.
+
+## 8. Deliverables
 
 - Actual VirtualBox adapter-to-network mapping and MAC address inventory.
 - Actual OPNsense interface names, IPs, and link state.
