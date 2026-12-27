@@ -63,15 +63,24 @@ The address assignments above are planned values. Confirm that they are unused b
 - OPNsense Unbound can resolve/forward DNS for non-domain zones. If OPNsense must resolve the internal AD namespace, configure a one-way domain override to the Windows DNS server and keep the Windows DNS external forwarders pointed upstream.
 - DHCP options must advertise the DNS server appropriate to each zone's role.
 
-## 5. Current State vs Target State
+## 5. Current Adapter Evidence vs Target State
 
-The currently recorded VirtualBox baseline is:
+The owner supplied these virtual NIC MAC addresses:
 
-- OPNsense Adapter 1: NAT.
-- OPNsense Adapter 2: Internal Network named `intnet`.
-- Windows Server 2025, Ubuntu Server, Windows 11, and Kali Linux: Adapter 1 each attached to the same Internal Network named `intnet`.
+| VM / adapter | MAC address | Attachment type supplied | Intended zone |
+|---|---|---|---|
+| OPNsense Adapter 1 | `08:00:27:D9:B9:23` | NAT | WAN |
+| OPNsense Adapter 2 | `08:00:27:FB:A7:3F` | Internal Network | IT Management (10), target |
+| Windows Server 2025 Adapter 1 | `08:00:27:EB:9C:CD` | Internal Network | Servers (30) |
+| Ubuntu Server Adapter 1 | `08:00:27:C4:76:FC` | Internal Network | Servers (30) |
+| Windows 11 Adapter 1 | `08:00:27:D3:61:78` | Internal Network | Employees (20) |
+| Kali Linux Adapter 1 | `08:00:27:5A:87:BC` | Internal Network | Isolated Security Lab (60) |
 
-That is **one shared Layer-2 segment**, not six isolated segments. It is a baseline configuration only; it does not implement the target topology. The planned migration is to create the six named Internal Networks, add OPNsense adapters 3–7 (and repurpose its current Adapter 2 as zone 10), then move each endpoint to its intended zone.
+The exact Internal Network names currently attached to endpoint NICs were not included with the MAC list. The intended zones above are target placements, not verified attachment names.
+
+Only two OPNsense adapters have been reported. The six-zone routed design requires six internal-facing OPNsense adapters (Adapters 2–7). MAC addresses for Adapters 3–7 remain pending. One internal OPNsense NIC cannot route six separate Layer-2 zones. Capture all OPNsense adapter MACs and exact Internal Network names before treating the six-zone topology as deployed.
+
+The VBoxManage inventory also lists an auxiliary `android-Client` VM. Its MAC and intended zone have not been supplied; leave it unassigned until its role is documented.
 
 ## 6. Diagram & Change Control
 
