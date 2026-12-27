@@ -1,6 +1,0 @@
-﻿"windows-client" {2fa41d50-f8eb-423e-aba5-de1481fa3011}
-"ubunu-server" {de61455a-cd81-4623-9106-18805c42baa9}
-"android-Client" {92f358ce-ec80-49a8-9b53-ed3672e8a3cf}
-"opnSense-FW" {6c9163f6-5936-4ca9-b55b-d00f1ff09928}
-"kali-linux-2026.2-virtualbox-amd64" {e7aff680-294a-46b8-8744-57732aaaaad2}
-"windows-server-2025" {3243bdc0-d2c6-4182-9b58-bd486ab984f5}
