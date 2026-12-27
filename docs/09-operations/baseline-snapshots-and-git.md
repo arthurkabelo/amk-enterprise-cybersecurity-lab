@@ -46,17 +46,30 @@ VBoxManage snapshot "kali-Linux" list
 
 Use the exact VM names returned by `VBoxManage list vms`; the examples above reproduce names reported in the initial inventory and may need correction. Save the command output as text in the evidence folder. This complements, but does not replace, screenshots of the VirtualBox snapshot tree.
 
+### Current repository evidence
+
+The repository tree contains five screenshot files:
+- `opnsense-fw-baseline.png`
+- `windows-server-2025-baseline.png`
+- `ubuntu-server-baseline.png`
+- `windows-client-baseline.png`
+- `kali-linux-baseline.png`
+
+The committed `VBoxManage list VMs.txt` lists the registered names `opnSense-FW`, `windows-server-2025`, `ubunu-server`, `windows-client`, `kali-linux-2026.2-virtualbox-amd64`, and an additional `android-Client`. The owner reports that the Kali VM is now named `kali-linux`; this conflicts with the committed output. Re-run the command and replace the output file before sign-off.
+
+The five screenshot files are present, but their filenames alone do not prove that the snapshot tree and VM name are readable in each image. Verify their visual contents and exact snapshot names before marking the records complete.
+
 ### Snapshot evidence log
 
-| Actual VM name (verify) | Snapshot name | VM state at capture | Capture date | Evidence file | Verified |
-|---|---|---|---|---|---|
-| Pending verification | `snap-00-clean-baseline` | Pending | Pending | Pending | No |
-| Pending verification | `snap-00-clean-baseline` | Pending | Pending | Pending | No |
-| Pending verification | `snap-00-clean-baseline` | Pending | Pending | Pending | No |
-| Pending verification | `snap-00-clean-baseline` | Pending | Pending | Pending | No |
-| Pending verification | `snap-00-clean-baseline` | Pending | Pending | Pending | No |
+| VM name from committed VBoxManage output | Screenshot file | Snapshot name/date | Status |
+|---|---|---|---|
+| `opnSense-FW` | `opnsense-fw-baseline.png` | Verify from image | Screenshot present; content not yet verified |
+| `windows-server-2025` | `windows-server-2025-baseline.png` | Verify from image | Screenshot present; content not yet verified |
+| `ubunu-server` | `ubuntu-server-baseline.png` | Verify from image | Screenshot present; content not yet verified |
+| `windows-client` | `windows-client-baseline.png` | Verify from image | Screenshot present; content not yet verified |
+| Kali name conflict | `kali-linux-baseline.png` | Verify from image | Re-run VBoxManage and reconcile registered name |
 
-Do not retain the old 2026-11-27 entries as verified evidence until you have checked the actual VirtualBox snapshot trees and exact VM names. If the snapshots are present, replace the pending rows with verified facts. If absent, create them and record the actual creation date.
+Do not claim the snapshot names or creation dates from filenames. If an image does not show the snapshot tree and snapshot name, recapture it. The extra `android-Client` VM is not one of the five core Phase 1 assets; document its purpose separately.
 
 ## 3. Repository & MkDocs Structure
 
