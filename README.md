@@ -6,11 +6,11 @@ Built in Oracle VirtualBox on a laptop with an Intel Core i3-1005G1, 12 GB RAM, 
 
 ## Current Status & Environment
 
-- **Current phase:** Phase 1 — architecture and documentation corrections are in progress; Phase 2 network deployment has not yet been verified.
+- **Current phase:** Phase 1 documentation/evidence review is near sign-off; Phase 2 implementation is beginning with VirtualBox adapter verification.
 - **Home LAN:** `192.168.1.0/24`. No lab VM should be bridged to this network.
 - **Prepared VMs:** OPNsense Firewall, Windows Server 2025, Ubuntu Server, Windows 11, and Kali Linux.
-- **Observed VirtualBox baseline:** OPNsense Adapter 1 uses NAT and Adapter 2 uses Internal Network `intnet`. Each of the other four VMs has Adapter 1 on the same `intnet`. This is currently one shared Layer-2 segment, not six isolated zones.
-- **Target network design:** OPNsense WAN on VirtualBox NAT plus six OPNsense interfaces, each attached to a separate VirtualBox Internal Network. The design is documented but must still be implemented and validated.
+- **Supplied VirtualBox NIC inventory:** MAC addresses have been recorded for OPNsense Adapters 1–2 and the Windows Server, Ubuntu, Windows 11, and Kali NICs. Exact Internal Network names and OPNsense Adapters 3–7/MACs still need verification in VirtualBox. Do not treat the six-zone design as deployed yet.
+- **Target network design:** OPNsense WAN on VirtualBox NAT plus six internal-facing adapters, each attached to a separate VirtualBox Internal Network. The design is documented but must still be implemented and validated.
 - **DHCP/DNS target:** OPNsense provides initial DHCP; Windows Server 2025 provides AD-integrated DNS after AD deployment. Windows DHCP is deferred as a later scope-migration exercise.
 
 > With 12 GB RAM and a 2-core / 4-thread CPU, VMs and monitoring workloads are staged rather than run simultaneously. Snapshots are paired with independent backups and restore tests.
