@@ -1,0 +1,81 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="amk-topology" name="AMK Enterprise Network">
+    <mxGraphModel dx="3325" dy="1363" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0f172a;" value="AMK TECHNOLOGIES&amp;nbsp;&lt;div&gt;VIRTUALBOX NETWORK TOPOLOGY&lt;br&gt;TARGET ARCHITECTURE Phase 1 (design not yet deployed)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="1100" x="250" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontSize=14;" value="Physical Host / Home LAN&#xa;192.168.1.0/24&#xa;No lab VM bridged here" vertex="1">
+          <mxGeometry height="75" width="300" x="620" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;fontSize=14;" value="VirtualBox Adapter:&lt;br&gt;WAN (Internet Facing)" vertex="1">
+          <mxGeometry height="75" width="300" x="620" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=3;fontSize=15;fontStyle=1;" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;OPNsense Firewall VM&lt;br&gt;Adapter 1: WAN (NAT)&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;&lt;br&gt;Adapters 2-7: separate Internal Networks&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); font-weight: normal;&quot;&gt;• DHCP • Firewall • DNS Resolver&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="540" x="500" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="z10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=13;align=center;" value="VLAN 10 - IT MANAGEMENT&lt;br&gt;10.10.10.0/24 | GW 10.10.10.1&lt;div&gt;&lt;br&gt;Internal: AMK-IT-MGMT&lt;br&gt;&lt;ul&gt;&lt;li&gt;No endpoint initially&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="235" x="35" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="z20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=13;" value="VLAN 20 - EMPLOYEES&lt;br&gt;10.10.20.0/24 | GW 10.10.20.1&lt;div&gt;&lt;br&gt;Internal: AMK-EMPLOYEES&lt;br&gt;&lt;ul&gt;&lt;li&gt;Windows 11 client&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="235" x="295" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="z30" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontSize=13;" value="VLAN 30 - SERVERS&lt;br&gt;10.10.30.0/24 | GW 10.10.30.1&lt;div&gt;&lt;br&gt;Internal: AMK-SERVERS&lt;br&gt;&lt;ul&gt;&lt;li&gt;Windows Server 2025&lt;/li&gt;&lt;li&gt;Ubuntu Server&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="235" x="555" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="z40" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontSize=13;" value="VLAN 40 - DMZ&lt;br&gt;10.10.40.0/24 | GW 10.10.40.1&lt;div&gt;&lt;br&gt;&lt;div&gt;Internal: AMK-DMZ&lt;br&gt;&lt;ul&gt;&lt;li&gt;No workload initially&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="235" x="815" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="z50" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#db2777;fontSize=13;" value="VLAN 50 - SECURITY MONITORING&lt;br&gt;10.10.50.0/24 | GW 10.10.50.1&lt;div&gt;&lt;br&gt;Internal: AMK-MONITORING&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;Wazuh deferred&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="235" x="1075" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="z60" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=13;" value="VLAN 60 - ISOLATED SECURITY LAB&lt;br&gt;10.10.60.0/24 | GW 10.10.60.1&lt;div&gt;&lt;br&gt;Internal: AMK-SECURITY-LAB&lt;br&gt;&lt;ul&gt;&lt;li&gt;Kali (authorized targets only)&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="235" x="1335" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#64748b;dashed=1;" target="nat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="nat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#c2410c;" target="fw" value="WAN">
+          <mxGeometry relative="1" x="-0.2" y="20" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="fw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#7c3aed;" target="z10" value="Adapter 2 / IT-MGMT (LAN/OPT)">
+          <mxGeometry relative="1" x="1" y="140" as="geometry">
+            <mxPoint x="-132" y="140" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="fw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#16a34a;" target="z20" value="Adapter 3 / EMPLOYEES (OPT)">
+          <mxGeometry relative="1" x="1" y="140" as="geometry">
+            <mxPoint x="-140" y="139" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" edge="1" parent="1" source="fw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#2563eb;" target="z30" value="Adapter 4 / SERVERS (OPT)">
+          <mxGeometry relative="1" x="1" y="140" as="geometry">
+            <mxPoint x="-133" y="139" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e40" edge="1" parent="1" source="fw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#ea580c;" target="z40" value="Adapter 5 / DMZ (OPT)">
+          <mxGeometry relative="1" x="1" y="140" as="geometry">
+            <mxPoint x="-133" y="139" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e50" edge="1" parent="1" source="fw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#db2777;" target="z50" value="Adapter 6 / MONITORING (OPT)">
+          <mxGeometry relative="1" x="1" y="140" as="geometry">
+            <mxPoint x="-140" y="140" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e60" edge="1" parent="1" source="fw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#dc2626;" target="z60" value="Adapter 7 / SECURITY-LAB (OPT)">
+          <mxGeometry relative="1" x="1" y="140" as="geometry">
+            <mxPoint x="-132" y="140" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=12;" value="Important: the 6 zones are six separate VirtualBox Internal Networks, not one NAT Network and not an 802.1Q trunk.&lt;br&gt;No lab VM is bridged to the physical home LAN." vertex="1">
+          <mxGeometry height="100" width="1160" x="220" y="830" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
