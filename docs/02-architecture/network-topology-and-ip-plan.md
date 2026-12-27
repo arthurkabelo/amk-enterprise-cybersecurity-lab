@@ -76,7 +76,7 @@ That is **one shared Layer-2 segment**, not six isolated segments. It is a basel
 ## 6. Diagram & Change Control
 
 - Editable source: [AMK Enterprise Network Topology](../../diagrams/amk-enterprise-network-topology.drawio).
-- Rendered diagram: [AMK Enterprise Network Topology (SVG)](amk-enterprise-network-topology.svg).
+- Rendered diagram: [AMK Enterprise Network Topology (SVG)](amk-enterprise-network-topology.drawio.svg).
 
 ![AMK Technologies target network topology](amk-enterprise-network-topology.svg)
 - Diagram is a target-state design; do not interpret it as proof that the adapters or interfaces have been configured.
