@@ -12,41 +12,46 @@ Oracle VirtualBox provides several adapter modes with different Layer 2 and Laye
 | **Host-Only** | Connects the host and attached VMs on a host-only virtual network. | Optional future host-management path; not part of the initial routed topology. |
 | **Internal Network** | A named Layer-2 network shared only by VMs configured with the same exact name. It has no direct host or Internet connection. | Authoritative initial method for the six AMK zones; OPNsense provides routing between them. |
 
-## 2. Authoritative AMK Design
+## 2. Authoritative AMK Design and Current Host-Side Evidence
 
 The initial deployment uses **one VirtualBox NAT adapter for OPNsense WAN plus six separate VirtualBox Internal Networks** for the six security zones.
 
 It does **not** use a VirtualBox NAT Network for the internal zones. A NAT Network is a different VirtualBox network mode with its own shared NAT gateway and optional DHCP service; using it for the internal zones would introduce a second routing/NAT layer and weaken the clarity of the OPNsense segmentation exercise.
 
-The six zones are separate Layer-2 broadcast domains. The VLAN IDs in the IP plan are **logical zone identifiers only** during this stage. They are not evidence that 802.1Q tagging is configured.
+The six zones are separate Layer-2 broadcast domains. The zone IDs 10–60 are **logical zone identifiers only** during this stage. They are not evidence that 802.1Q tagging is configured.
 
-### OPNsense adapter mapping — target configuration
+### OPNsense adapter mapping — VirtualBox configuration reported and verified
 
-| VirtualBox adapter | VirtualBox attachment | Internal Network name | OPNsense role | IPv4 address |
+The owner supplied the output of:
+
+```powershell
+& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" showvminfo "opnSense-FW" | Select-String "NIC [1-7]"
+```
+
+| VirtualBox adapter | MAC address | VirtualBox attachment | OPNsense target role | Planned IPv4 |
 |---:|---|---|---|---|
-| 1 | NAT | — | WAN | DHCP from VirtualBox NAT |
-| 2 | Internal Network | `AMK-IT-MGMT` | IT management | `10.10.10.1/24` |
-| 3 | Internal Network | `AMK-EMPLOYEES` | Employees | `10.10.20.1/24` |
-| 4 | Internal Network | `AMK-SERVERS` | Servers | `10.10.30.1/24` |
-| 5 | Internal Network | `AMK-DMZ` | DMZ | `10.10.40.1/24` |
-| 6 | Internal Network | `AMK-MONITORING` | Security monitoring | `10.10.50.1/24` |
-| 7 | Internal Network | `AMK-SECURITY-LAB` | Isolated security lab | `10.10.60.1/24` |
+| 1 | `08:00:27:D9:B9:23` | NAT | WAN | DHCP from VirtualBox NAT |
+| 2 | `08:00:27:FB:A7:3F` | Internal Network `AMK-IT-MGMT` | IT Management | `10.10.10.1/24` |
+| 3 | `08:00:27:6B:F0:40` | Internal Network `AMK-EMPLOYEES` | Employees | `10.10.20.1/24` |
+| 4 | `08:00:27:A3:8E:8B` | Internal Network `AMK-SERVERS` | Servers | `10.10.30.1/24` |
+| 5 | `08:00:27:09:21:17` | Internal Network `AMK-DMZ` | DMZ | `10.10.40.1/24` |
+| 6 | `08:00:27:8D:DD:6E` | Internal Network `AMK-MONITORING` | Security Monitoring | `10.10.50.1/24` |
+| 7 | `08:00:27:B5:1E:D0` | Internal Network `AMK-SECURITY-LAB` | Isolated Security Lab | `10.10.60.1/24` |
 
-VirtualBox supports up to eight network adapters per VM, so seven adapters are within the platform limit. Configure the adapters while OPNsense is powered off.
+All seven adapters were reported with cable connected and type 82540EM (Intel PRO/1000 MT Desktop). This is host-side VirtualBox evidence. The OPNsense guest still needs interface assignment and IP configuration in Phase 2.
 
-**Important interface-assignment caveat:** VirtualBox Adapter 2 does not guarantee that OPNsense will call the NIC `em1`, `vtnet1`, or another specific name. NIC naming depends on the virtual NIC model and guest enumeration. Record each adapter's MAC address in VirtualBox, then map the MAC to the interface shown by the OPNsense console before assigning WAN/OPT interfaces. Do not assume interface names from adapter numbers.
+**Interface-assignment caveat:** VirtualBox Adapter 2 does not guarantee that OPNsense will call the NIC `em1`, `vtnet1`, or another specific name. NIC naming depends on guest enumeration and driver/model. Match each guest interface to the MAC address shown in OPNsense before assigning WAN/OPT roles. Do not assume interface names from adapter numbers.
 
-### Endpoint adapter mapping — target configuration
+### Endpoint adapter mapping — intended placement
 
-| VM | Adapter 1 attachment | Intended zone | Addressing |
-|---|---|---|---|
-| OPNsense Firewall | NAT | WAN | VirtualBox NAT DHCP |
-| Windows Server 2025 | Internal Network `AMK-SERVERS` | Servers | Static `10.10.30.10/24`, gateway `10.10.30.1`, DNS itself |
-| Ubuntu Server | Internal Network `AMK-SERVERS` | Servers | Static reservation or static `10.10.30.11/24`, gateway `10.10.30.1`, DNS `10.10.30.10` after AD DNS is deployed |
-| Windows 11 client | Internal Network `AMK-EMPLOYEES` | Employees | DHCP from OPNsense; AD DNS `10.10.30.10` after domain services are deployed |
-| Kali Linux | Internal Network `AMK-SECURITY-LAB` | Isolated Security Lab | DHCP from OPNsense or a documented static address |
+| VM | MAC address | Target Internal Network | Intended zone | Addressing |
+|---|---|---|---|---|
+| Windows Server 2025 | `08:00:27:EB:9C:CD` | `AMK-SERVERS` | Servers | Static `10.10.30.10/24`, gateway `10.10.30.1`, DNS itself |
+| Ubuntu Server | `08:00:27:C4:76:FC` | `AMK-SERVERS` | Servers | Static/reservation `10.10.30.11/24`, gateway `10.10.30.1` |
+| Windows 11 client | `08:00:27:D3:61:78` | `AMK-EMPLOYEES` | Employees | DHCP from OPNsense |
+| Kali Linux | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Isolated Security Lab | DHCP or documented static address |
 
-These are **target attachments**, not a statement that the current VM adapters have already been changed. The current baseline configuration is recorded in the asset inventory and must be migrated deliberately.
+Endpoint placements above are intended target mappings. Verify each endpoint's exact VirtualBox attachment before treating it as actual state.
 
 ## 3. VLAN Tagging, Access Ports, and Trunk Ports
 
