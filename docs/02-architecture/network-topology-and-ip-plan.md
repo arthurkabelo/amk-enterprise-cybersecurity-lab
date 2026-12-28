@@ -65,16 +65,16 @@ The address assignments above are planned values. Confirm that they are unused b
 - OPNsense Unbound can resolve/forward DNS for non-domain zones. If OPNsense must resolve the internal AD namespace, configure a one-way domain override to the Windows DNS server and keep the Windows DNS external forwarders pointed upstream.
 - DHCP options must advertise the DNS server appropriate to each zone's role.
 
-## 5. Endpoint Placement — Target State
+## 5. Endpoint Placement — Verified VirtualBox Attachments
 
-| Endpoint | MAC address | Target Internal Network | Zone |
+| Endpoint | MAC address | Verified Internal Network | Zone |
 |---|---|---|---|
 | Windows Server 2025 | `08:00:27:EB:9C:CD` | `AMK-SERVERS` | Servers |
 | Ubuntu Server | `08:00:27:C4:76:FC` | `AMK-SERVERS` | Servers |
 | Windows 11 | `08:00:27:D3:61:78` | `AMK-EMPLOYEES` | Employees |
 | Kali Linux | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Isolated Security Lab |
 
-The endpoint MAC addresses were supplied by the owner. Their exact attachment names must still be verified using each endpoint's VirtualBox settings or `VBoxManage showvminfo`; do not infer attachment from MAC address alone.
+The endpoint attachments were verified from owner-supplied `VBoxManage showvminfo` output. Kali's actual registered VM name is `kali-linux-2026.2-virtualbox-amd64`; `kali-linux` is a documentation alias.
 
 ## 6. Diagram & Change Control
 
