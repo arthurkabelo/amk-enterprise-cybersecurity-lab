@@ -42,16 +42,16 @@ All seven adapters were reported with cable connected and type 82540EM (Intel PR
 
 **Interface-assignment caveat:** VirtualBox Adapter 2 does not guarantee that OPNsense will call the NIC `em1`, `vtnet1`, or another specific name. NIC naming depends on guest enumeration and driver/model. Match each guest interface to the MAC address shown in OPNsense before assigning WAN/OPT roles. Do not assume interface names from adapter numbers.
 
-### Endpoint adapter mapping — intended placement
+### Endpoint adapter mapping — verified
 
 | VM | MAC address | Target Internal Network | Intended zone | Addressing |
 |---|---|---|---|---|
 | Windows Server 2025 | `08:00:27:EB:9C:CD` | `AMK-SERVERS` | Servers | Static `10.10.30.10/24`, gateway `10.10.30.1`, DNS itself |
 | Ubuntu Server | `08:00:27:C4:76:FC` | `AMK-SERVERS` | Servers | Static/reservation `10.10.30.11/24`, gateway `10.10.30.1` |
 | Windows 11 client | `08:00:27:D3:61:78` | `AMK-EMPLOYEES` | Employees | DHCP from OPNsense |
-| Kali Linux | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Isolated Security Lab | DHCP or documented static address |
+| Kali Linux (`kali-linux-2026.2-virtualbox-amd64`) | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Isolated Security Lab | DHCP or documented static address |
 
-Endpoint placements above are intended target mappings. Verify each endpoint's exact VirtualBox attachment before treating it as actual state.
+All four endpoint attachments were verified from owner-supplied `VBoxManage showvminfo` output. The shorter `kali-linux` name is a documentation alias; use the full registered name in VirtualBox commands.
 
 ## 3. VLAN Tagging, Access Ports, and Trunk Ports
 
