@@ -19,57 +19,56 @@ A Markdown table is a record of a claim, not proof that the snapshot exists. Cap
 1. Open VirtualBox Manager.
 2. Select a VM in the left-hand VM list.
 3. Open its **Snapshots** view (not only the Details view).
-4. Expand the snapshot tree so `snap-00-clean-baseline` is visible.
+4. Expand the snapshot tree so the actual baseline snapshot name is visible.
 5. Ensure the VM name and snapshot name are visible in the same screenshot where possible.
-6. Repeat for all five VMs. If the screen cannot show all five clearly, capture one screenshot per VM.
-7. Save unaltered screenshots under `evidence/phase1/snapshots/`, for example:
-   - `evidence/phase1/snapshots/opnsense-baseline.png`
-   - `evidence/phase1/snapshots/windows-server-baseline.png`
-   - `evidence/phase1/snapshots/ubuntu-server-baseline.png`
-   - `evidence/phase1/snapshots/windows-client-baseline.png`
-   - `evidence/phase1/snapshots/kali-baseline.png`
-8. Record capture date, actual VM name, snapshot name, VM state, and screenshot filename in the evidence log.
+6. Repeat for all five core VMs. If the screen cannot show all five clearly, capture one screenshot per VM.
+7. Save unaltered screenshots under `evidence/phase1/snapshots/`.
+8. Record capture date, actual VM name, snapshot name, VM state and screenshot filename in the evidence log.
 9. Do not fabricate or edit screenshots to imply a snapshot exists. Redact unrelated personal information only on a separate copy and retain the original privately.
 
-### Stronger verification (optional)
+### Stronger verification
 
-Run the following on the host in Command Prompt or PowerShell:
+Run these commands on the host in PowerShell. They use the current registered VM names shown in the committed `VBoxManage list VMs.txt` evidence:
 
 ```powershell
-VBoxManage list vms
-VBoxManage snapshot "opnSense-FW" list
-VBoxManage snapshot "windows-server-2025" list
-VBoxManage snapshot "ubunu-server" list
-VBoxManage snapshot "windows-client" list
-VBoxManage snapshot "kali-Linux" list
+$VBox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
+
+& $VBox list vms
+& $VBox snapshot "opnSense-FW" list
+& $VBox snapshot "windows-server-2025" list
+& $VBox snapshot "ubuntu-server" list
+& $VBox snapshot "windows-client" list
+& $VBox snapshot "kali-linux" list
 ```
 
-Use the exact VM names returned by `VBoxManage list vms`; the examples above reproduce names reported in the initial inventory and may need correction. Save the command output as text in the evidence folder. This complements, but does not replace, screenshots of the VirtualBox snapshot tree.
+Save the command output as text under `evidence/phase1/snapshots/`. The snapshot-list output is stronger machine-readable evidence than a VM registration list, but it complements rather than replaces screenshots of the VirtualBox snapshot tree.
 
 ### Current repository evidence
 
-The repository tree contains five screenshot files:
-- `opnsense-fw-baseline.png`
-- `windows-server-2025-baseline.png`
-- `ubuntu-server-baseline.png`
-- `windows-client-baseline.png`
-- `kali-linux-baseline.png`
+The committed `VBoxManage list VMs.txt` records these registered VMs:
 
-The committed `VBoxManage list VMs.txt` lists the registered names `opnSense-FW`, `windows-server-2025`, `ubunu-server`, `windows-client`, `kali-linux-2026.2-virtualbox-amd64`, and an additional `android-Client`. The owner reports that the Kali VM is now named `kali-linux`; this conflicts with the committed output. Re-run the command and replace the output file before sign-off.
+- `windows-client`
+- `ubuntu-server`
+- `android-Client` (auxiliary VM)
+- `opnSense-FW`
+- `kali-linux`
+- `windows-server-2025`
 
-The five screenshot files are present, but their filenames alone do not prove that the snapshot tree and VM name are readable in each image. Verify their visual contents and exact snapshot names before marking the records complete.
+The current evidence therefore agrees with the owner's chosen Kali name `kali-linux` and Ubuntu VM name `ubuntu-server`. Older documentation references to `ubunu-server` and `kali-linux-2026.2-virtualbox-amd64` are obsolete.
+
+Five screenshot files are present in the repository, but their filenames alone do not prove that the snapshot tree and snapshot names are readable in each image. The actual image contents and snapshot-list output have not been verified in this review. Do not mark snapshot evidence complete until those checks are performed.
 
 ### Snapshot evidence log
 
-| VM name from committed VBoxManage output | Screenshot file | Snapshot name/date | Status |
+| VM name | Screenshot file | Snapshot name/date | Status |
 |---|---|---|---|
-| `opnSense-FW` | `opnsense-fw-baseline.png` | Verify from image | Screenshot present; content not yet verified |
-| `windows-server-2025` | `windows-server-2025-baseline.png` | Verify from image | Screenshot present; content not yet verified |
-| `ubunu-server` | `ubuntu-server-baseline.png` | Verify from image | Screenshot present; content not yet verified |
-| `windows-client` | `windows-client-baseline.png` | Verify from image | Screenshot present; content not yet verified |
-| Kali name conflict | `kali-linux-baseline.png` | Verify from image | Re-run VBoxManage and reconcile registered name |
+| `opnSense-FW` | `opnsense-fw-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
+| `windows-server-2025` | `windows-server-2025-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
+| `ubuntu-server` | `ubuntu-server-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
+| `windows-client` | `windows-client-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
+| `kali-linux` | `kali-linux-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
 
-Do not claim the snapshot names or creation dates from filenames. If an image does not show the snapshot tree and snapshot name, recapture it. The extra `android-Client` VM is not one of the five core Phase 1 assets; document its purpose separately.
+Do not claim snapshot names or creation dates from filenames. If an image does not show the snapshot tree and snapshot name, recapture it. The extra `android-Client` VM is not one of the five core Phase 1 assets; document its purpose separately.
 
 ## 3. Repository & MkDocs Structure
 
