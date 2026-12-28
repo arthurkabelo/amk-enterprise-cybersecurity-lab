@@ -43,6 +43,19 @@ $VBox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 
 Save the command output as text under `evidence/phase1/snapshots/`. The snapshot-list output is stronger machine-readable evidence than a VM registration list, but it complements rather than replaces screenshots of the VirtualBox snapshot tree.
 
+### Verified snapshot-list results
+
+| VM | Snapshot | Description | Current |
+|---|---|---|---|
+| `opnSense-FW` | `snap-00-clean-baseline` | clean installation | Yes |
+| `windows-server-2025` | `snap-00-clean-baseline` | clean installation | Yes |
+| `ubuntu-server` | `snap-00-clean-baseline` | clean state after installation | No; parent snapshot |
+| `ubuntu-server` | `snap-01-ssh-tailscale` | ssh and tailscale installed | Yes |
+| `windows-client` | `snap-00-clean-baseline` | a clean state after installation | Yes |
+| `kali-linux-2026.2-virtualbox-amd64` | `snap-00-clean-baseline` | clean state | Yes |
+
+The asterisk in the supplied output marks the current snapshot state. Ubuntu's `snap-01-ssh-tailscale` is current. Snapshot existence is verified; successful restoration has not been tested.
+
 ### Current repository evidence
 
 The committed `VBoxManage list VMs.txt` records these registered VMs:
@@ -56,13 +69,13 @@ The committed `VBoxManage list VMs.txt` records these registered VMs:
 
 The registered Kali VM name is `kali-linux-2026.2-virtualbox-amd64`; `kali-linux` is the owner's shorter documentation alias. Use the full registered name in VBoxManage commands unless the VM is renamed.
 
-Five screenshot files are present in the repository, but their filenames alone do not prove that the snapshot tree and snapshot names are readable in each image. The actual image contents have not been verified, and the latest terminal excerpt did not include the snapshot-list command results. Do not mark snapshot evidence complete until those checks are performed.
+Five screenshot files are present in the repository, but their filenames alone do not prove that the snapshot tree and snapshot names are readable in each image. The actual image contents have not been verified, and the latest terminal excerpt did not include the snapshot-list command results. Snapshot existence is verified by the supplied command output. Restore testing and visual screenshot-content verification remain separate evidence tasks.
 
 ### Snapshot evidence log
 
 | VM name | Screenshot file | Snapshot name/date | Status |
 |---|---|---|---|
-| `opnSense-FW` | `opnsense-fw-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
+| `opnSense-FW` | `opnsense-fw-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified; snapshot existence separately verified |
 | `windows-server-2025` | `windows-server-2025-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
 | `ubuntu-server` | `ubuntu-server-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
 | `windows-client` | `windows-client-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
