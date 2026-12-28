@@ -1,81 +1,105 @@
 # Phase 2 — Network Infrastructure Implementation
 
-> **Entry status:** The VirtualBox-side OPNsense adapter configuration is now recorded from the owner's `VBoxManage showvminfo` output: Adapter 1 is NAT and Adapters 2–7 are attached to the six exact Internal Network names. Their MAC addresses and cable-connected status are documented. Phase 2 now proceeds to OPNsense guest interface assignment and Layer-3 configuration. Do not treat host-side adapter configuration as proof of a working routed network.
+> **Current status:** Milestone 2.1 and guest-side interface identification in Milestone 2.2 are verified. OPNsense interfaces em0–em6 have been matched to the VirtualBox adapters by MAC address. Role assignment and IP configuration remain pending.
 
 ## 1. Objective
 
 Implement and validate six routed network zones using OPNsense, with one VirtualBox NAT WAN adapter and six distinct VirtualBox Internal Networks.
 
-## 2. Milestone 2.1 — Verify VirtualBox Adapter-to-Network Mapping
+## 2. Milestone 2.1 — VirtualBox Adapter Mapping
 
-### Current OPNsense adapter mapping
+| Adapter | Guest interface | MAC address | Attachment | Intended role |
+|---:|---|---|---|---|
+| 1 | em0 | 08:00:27:D9:B9:23 | NAT | WAN |
+| 2 | em1 | 08:00:27:FB:A7:3F | AMK-IT-MGMT | IT Management |
+| 3 | em2 | 08:00:27:6B:F0:40 | AMK-EMPLOYEES | Employees |
+| 4 | em3 | 08:00:27:A3:8E:8B | AMK-SERVERS | Servers |
+| 5 | em4 | 08:00:27:09:21:17 | AMK-DMZ | DMZ |
+| 6 | em5 | 08:00:27:8D:DD:6E | AMK-MONITORING | Security Monitoring |
+| 7 | em6 | 08:00:27:B5:1E:D0 | AMK-SECURITY-LAB | Isolated Security Lab |
 
-| Adapter | MAC address | Attachment | Zone / role |
-|---:|---|---|---|
-| 1 | `08:00:27:D9:B9:23` | NAT | WAN |
-| 2 | `08:00:27:FB:A7:3F` | `AMK-IT-MGMT` | IT Management |
-| 3 | `08:00:27:6B:F0:40` | `AMK-EMPLOYEES` | Employees |
-| 4 | `08:00:27:A3:8E:8B` | `AMK-SERVERS` | Servers |
-| 5 | `08:00:27:09:21:17` | `AMK-DMZ` | DMZ |
-| 6 | `08:00:27:8D:DD:6E` | `AMK-MONITORING` | Security Monitoring |
-| 7 | `08:00:27:B5:1E:D0` | `AMK-SECURITY-LAB` | Isolated Security Lab |
+The owner supplied VirtualBox adapter output showing all seven adapters use Intel PRO/1000 MT Desktop (82540EM), with cable connected. OPNsense console output then reported the seven guest interfaces and matching MAC addresses. This establishes the guest-interface-to-adapter mapping; it does not prove that interface roles or IP addresses have been configured.
 
-The owner reports that all seven OPNsense adapters use Intel PRO/1000 MT Desktop (82540EM) and have cable connected. The host-side OPNsense mapping is considered verified from the supplied command output.
+Endpoint attachments verified from supplied VirtualBox output:
+- Windows Server 2025 and Ubuntu Server → AMK-SERVERS.
+- Windows 11 → AMK-EMPLOYEES.
+- Kali Linux (registered name: kali-linux-2026.2-virtualbox-amd64) → AMK-SECURITY-LAB.
 
-### Milestone 2.1 evidence and remaining checks
-
-1. Endpoint adapter attachments have now been verified from the supplied `VBoxManage showvminfo` output:
-   - Windows Server 2025 and Ubuntu Server → `AMK-SERVERS`
-   - Windows 11 → `AMK-EMPLOYEES`
-   - Kali Linux (registered VM name `kali-linux-2026.2-virtualbox-amd64`) → `AMK-SECURITY-LAB`
-2. The supplied output shows all four endpoint NICs attached to Internal Networks, not bridged or attached to OPNsense NAT/WAN.
-3. The MAC address, adapter type, cable-connected state and exact Internal Network name are recorded in the asset inventory.
-4. Save sanitized command output or screenshots under `evidence/phase2/virtualbox/`.
+The supplied four endpoint NICs are attached to Internal Networks, not bridged. The auxiliary android-Client VM remains outside the core topology until its role and attachment are documented.
 
 ### Acceptance criteria
 
-- [x] OPNsense Adapters 1–7 are configured as NAT + six separate named Internal Networks, based on supplied `showvminfo` output.
-- [x] MAC addresses and attachment names are recorded for all seven OPNsense adapters.
-- [x] OPNsense adapter type and cable-connected status are recorded from supplied output.
-- [x] Endpoint attachments are verified against their intended Internal Networks.
-- [x] No endpoint in the supplied four-VM endpoint output is bridged to the home LAN; the complete registered VM inventory should still be reviewed.
-- [ ] Sanitized Phase 2 VirtualBox evidence is committed.
+- [x] OPNsense Adapters 1–7 configured as NAT plus six named Internal Networks.
+- [x] MAC addresses, attachment names, adapter type and cable-connected status recorded.
+- [x] Guest interface names em0–em6 identified and matched by MAC address.
+- [x] Four core endpoint attachments verified.
+- [x] Snapshot-list output confirms baseline snapshots for all five core VMs.
+- [ ] Sanitized Phase 2 VirtualBox and OPNsense console evidence committed under evidence/phase2/.
+- [ ] OPNsense interface roles assigned and six gateway addresses configured.
+- [ ] Auxiliary android-Client role/attachment documented or explicitly excluded.
 
-## 3. Milestone 2.2 — Assign and Identify OPNsense Interfaces
+## 3. Milestone 2.2 — OPNsense Interface Assignment
 
-1. Boot OPNsense and use its console interface-assignment menu.
-2. Identify each guest NIC by matching its MAC address to the VirtualBox adapter MAC address in the table above.
-3. Assign WAN to the NAT NIC and the six internal NICs to their intended OPT/LAN roles.
-4. Configure interface IPv4 addresses:
-   - IT Management: `10.10.10.1/24`
-   - Employees: `10.10.20.1/24`
-   - Servers: `10.10.30.1/24`
-   - DMZ: `10.10.40.1/24`
-   - Monitoring: `10.10.50.1/24`
-   - Security Lab: `10.10.60.1/24`
-5. Record the actual OPNsense interface name (for example, `emX` if that is what the guest reports), MAC address, assigned role, IP address and link state.
-6. Confirm interface link state and address assignment before moving to DHCP.
+### 3.1 Guest interface identification — complete
 
-Do not assume a VirtualBox adapter number maps to a particular OPNsense interface name.
+| Guest interface | MAC address | Intended role |
+|---|---|---|
+| em0 | 08:00:27:D9:B9:23 | WAN |
+| em1 | 08:00:27:FB:A7:3F | IT Management |
+| em2 | 08:00:27:6B:F0:40 | Employees |
+| em3 | 08:00:27:A3:8E:8B | Servers |
+| em4 | 08:00:27:09:21:17 | DMZ |
+| em5 | 08:00:27:8D:DD:6E | Security Monitoring |
+| em6 | 08:00:27:B5:1E:D0 | Isolated Security Lab |
 
-## 4. Milestone 2.3 — Configure Routing and DHCP
+### 3.2 Current guest configuration observed
+
+- WAN (em0): DHCPv4 10.0.2.15/24, consistent with VirtualBox NAT.
+- LAN (em1): 192.168.1.1/24. This is the existing configuration and is not the target Management subnet.
+
+The current LAN address must be changed to 10.10.10.1/24. Perform the change from the OPNsense VM console; the old web GUI address will stop working after the change. Do not bridge a lab VM to the home LAN as a workaround.
+
+### 3.3 Target interface configuration
+
+| Role | Guest interface | Target IPv4 |
+|---|---|---|
+| WAN | em0 | DHCP from VirtualBox NAT |
+| IT Management | em1 | 10.10.10.1/24 |
+| Employees | em2 | 10.10.20.1/24 |
+| Servers | em3 | 10.10.30.1/24 |
+| DMZ | em4 | 10.10.40.1/24 |
+| Security Monitoring | em5 | 10.10.50.1/24 |
+| Isolated Security Lab | em6 | 10.10.60.1/24 |
+
+Implementation sequence:
+
+1. Use the OPNsense console interface-assignment menu to map WAN to em0 and the six internal interfaces to their intended roles. Preserve the MAC mapping above.
+2. Configure the six internal IPv4 addresses in the table. Keep WAN on DHCP.
+3. Verify all six interfaces show the intended address and link state.
+4. Connect a management-zone client to AMK-IT-MGMT and verify OPNsense GUI access at https://10.10.10.1.
+5. Record actual interface labels, IPs and status. Capture sanitized console and GUI evidence.
+
+Do not proceed to DHCP until interface assignment, addressing and link state have been verified.
+
+## 4. Milestone 2.3 — Routing and DHCP
 
 - Confirm connected routes for all six /24 networks.
-- Keep OPNsense as the initial DHCP authority for the internal zones that need dynamic addressing.
-- Exclude static infrastructure addresses such as gateway `.1` and server addresses `.10` / `.11` from dynamic pools.
+- Keep OPNsense as the initial DHCP authority for internal zones that need dynamic addressing.
+- Exclude static infrastructure addresses such as gateway .1 and server addresses .10/.11 from dynamic pools.
 - Do not enable Windows Server DHCP at this stage.
 - Verify each client receives the expected subnet, gateway and DNS settings.
-- Do not enable a second DHCP server on a subnet already served by OPNsense.
+- Never enable a second independent DHCP server on a subnet already served by OPNsense.
+- Initially configure DHCP only on zones with an attached client or clear test requirement.
 
-## 5. Milestone 2.4 — Configure DNS
+## 5. Milestone 2.4 — DNS
 
 - Initially use OPNsense Unbound for basic lab DNS resolution and upstream forwarding as appropriate.
-- After AD DS/DNS deployment, configure domain-joined clients to use Windows DNS at `10.10.30.10`.
+- After AD DS/DNS deployment, configure domain-joined clients to use Windows DNS at 10.10.30.10.
 - Configure Windows DNS external forwarders directly to upstream resolvers.
 - If OPNsense Unbound uses an AD domain override to the domain controller, avoid a forwarding loop.
-- Validate internal name resolution and permitted external resolution using `nslookup` or `Resolve-DnsName`.
+- Validate internal and permitted external name resolution using nslookup or Resolve-DnsName.
 
-## 6. Milestone 2.5 — Implement Firewall Policies
+## 6. Milestone 2.5 — Firewall Policies
 
 - Apply default-deny inter-zone policy and add explicit rules for required business flows.
 - Employees should reach only approved services; IT Management should administer infrastructure through documented protocols.
@@ -84,11 +108,11 @@ Do not assume a VirtualBox adapter number maps to a particular OPNsense interfac
 - Kali may test only explicitly authorized lab targets and ports.
 - Security Monitoring may receive required log/agent traffic but should not become a general transit zone.
 - Deny access from lab zones to the home LAN. Keep vulnerable targets without direct exposure to the home LAN or public Internet.
+- OPNsense rules are evaluated on the interface where traffic enters. Document rule direction and stateful return traffic.
 
-## 7. Milestone 2.6 — Validate Segmentation
+## 7. Milestone 2.6 — Segmentation Validation
 
 For every zone, record expected and actual results:
-
 - Client receives address, subnet mask, gateway and DNS from the intended DHCP scope.
 - Client reaches its own gateway.
 - Approved inter-zone service traffic succeeds.
@@ -97,16 +121,16 @@ For every zone, record expected and actual results:
 - WAN access follows the intended OPNsense policy.
 - No lab endpoint obtains an address from the home router.
 
-Use `ipconfig /all`, `ip addr`, `ip route`, `nslookup`, `ping`, `traceroute` / `tracert`, scoped Nmap, OPNsense firewall logs and Wireshark as appropriate. Capture sanitized evidence and record the configuration change.
+Use ipconfig /all, ip addr, ip route, nslookup, ping, traceroute/tracert, scoped Nmap, OPNsense firewall logs and Wireshark as appropriate. Capture sanitized evidence and record configuration changes.
 
-## 8. Milestone 2.7 — Document the Implemented Network
+## 8. Milestone 2.7 — Documentation
 
-Record the actual VirtualBox adapter number, attachment type, exact Internal Network name, MAC address, OPNsense interface name, IP address, link state and validation result. Store sanitized screenshots and test outputs under `evidence/phase2/`. Update the topology to show actual state only after it has been verified.
+Record VirtualBox adapter number, attachment type, exact Internal Network name, MAC address, OPNsense interface name, assigned role, IP address, link state and validation result. Store sanitized screenshots and test outputs under evidence/phase2/. Update the topology to show actual state only after it has been verified.
 
 ## 9. Deliverables
 
 - Verified VirtualBox adapter-to-network mapping and MAC inventory.
-- Actual OPNsense interface names, IPs and link state.
+- Actual OPNsense interface names, roles, IPs and link state.
 - DHCP/DNS configuration and test results.
 - Firewall policy matrix and inter-zone validation results.
 - Updated topology diagram showing actual state after deployment.
