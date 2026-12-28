@@ -16,7 +16,7 @@
 | `windows-server-2025` | AD DS, DNS and Windows enterprise services |
 | `ubuntu-server` | Linux infrastructure and application services |
 | `windows-client` | Employee endpoint and domain/GPO validation |
-| `kali-linux` | Authorized security testing in the isolated security lab |
+| `kali-linux-2026.2-virtualbox-amd64` (documentation alias: `kali-linux`) | Authorized security testing in the isolated security lab |
 
 ## 3. Verified OPNsense VirtualBox Adapter Inventory
 
@@ -36,14 +36,14 @@ All seven OPNsense adapters were reported with cable connected. The MAC addresse
 
 ## 4. Endpoint Virtual NIC Inventory
 
-The following endpoint MAC addresses were supplied earlier. Their intended zones are documented, but the latest OPNsense output does not prove each endpoint's actual Internal Network attachment. Verify each endpoint with `VBoxManage showvminfo "<VM name>"` before recording its attachment as verified.
+The following endpoint attachments were verified from owner-supplied `VBoxManage showvminfo` output. Each has one enabled NIC (Adapter 1), cable connected, and attached to its intended Internal Network.
 
 | VM | Adapter | MAC address | Intended Internal Network | Status |
 |---|---:|---|---|---|
-| `windows-server-2025` | 1 | `08:00:27:EB:9C:CD` | `AMK-SERVERS` | Intended; endpoint attachment requires verification |
-| `ubuntu-server` | 1 | `08:00:27:C4:76:FC` | `AMK-SERVERS` | Intended; endpoint attachment requires verification |
-| `windows-client` | 1 | `08:00:27:D3:61:78` | `AMK-EMPLOYEES` | Intended; endpoint attachment requires verification |
-| `kali-linux` | 1 | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Intended; endpoint attachment requires verification |
+| `windows-server-2025` | 1 | `08:00:27:EB:9C:CD` | `AMK-SERVERS` | Verified |
+| `ubuntu-server` | 1 | `08:00:27:C4:76:FC` | `AMK-SERVERS` | Verified |
+| `windows-client` | 1 | `08:00:27:D3:61:78` | `AMK-EMPLOYEES` | Verified |
+| `kali-linux-2026.2-virtualbox-amd64` | 1 | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Verified |
 
 No endpoint is currently assigned to the IT Management, DMZ or Security Monitoring zones. These zones remain available for future dedicated management, DMZ and monitoring workloads.
 
@@ -51,7 +51,7 @@ No endpoint is currently assigned to the IT Management, DMZ or Security Monitori
 
 The committed `VBoxManage list VMs.txt` also lists `android-Client`. It is an auxiliary VM, not one of the five core Phase 1 VMs. Its MAC address, purpose and zone assignment are not documented. Keep it disconnected from the lab until a role and zone are deliberately approved.
 
-The current committed VM inventory lists `ubuntu-server` and `kali-linux`. These names supersede older references to `ubunu-server` and `kali-linux-2026.2-virtualbox-amd64`.
+The registered Kali VM name is `kali-linux-2026.2-virtualbox-amd64`; `kali-linux` is the owner's documentation alias. Use the full registered name with VBoxManage. The registered Ubuntu VM name is `ubuntu-server`.
 
 ## 6. Phase 1 / Phase 2 Boundary
 
@@ -66,6 +66,6 @@ The current committed VM inventory lists `ubuntu-server` and `kali-linux`. These
 - Assign WAN and the six OPT/LAN interface roles.
 - Configure the six gateway IP addresses.
 - Configure DHCP, DNS, NAT and firewall policy.
-- Verify endpoint attachments and end-to-end segmentation.
+- Verify end-to-end routing and segmentation.
 
 A VirtualBox attachment is not proof of a configured OPNsense interface or working routed network.
