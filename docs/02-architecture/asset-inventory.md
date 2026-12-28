@@ -1,6 +1,6 @@
 # Lab Asset Inventory (Phase 1 Baseline)
 
-> **Status:** This inventory records the supplied VirtualBox MAC addresses and distinguishes observed adapter facts from the six-zone target design. MAC addresses identify virtual NICs; they do not prove which named Internal Network is attached. Confirm the attachment names in VirtualBox before treating the mapping as verified.
+> **Status:** The OPNsense VirtualBox adapter-to-network mapping below is verified against the owner's supplied `VBoxManage showvminfo` output. This verifies VirtualBox attachment settings and MAC addresses, not OPNsense guest interface assignment or Layer-3 configuration.
 
 ## 1. Host System
 
@@ -8,57 +8,64 @@
 |---|---|---|---|
 | HOST-01 | Primary Laptop | Intel Core i3-1005G1, 12 GB RAM, Intel UHD, ~500 GB SSD, Oracle VirtualBox; home LAN `192.168.1.0/24` | Active host |
 
-## 2. Core Virtual Machines — supplied adapter inventory
+## 2. Core Virtual Machines
 
-Virtual NIC model reported: Intel PRO/1000 MT Desktop.
+| VM name | Primary purpose |
+|---|---|
+| `opnSense-FW` | WAN edge, routing, DHCP, NAT and inter-zone firewall |
+| `windows-server-2025` | AD DS, DNS and Windows enterprise services |
+| `ubuntu-server` | Linux infrastructure and application services |
+| `windows-client` | Employee endpoint and domain/GPO validation |
+| `kali-linux` | Authorized security testing in the isolated security lab |
 
-| VM name (reported) | Adapter | MAC address | Attachment reported | Intended target zone |
-|---|---:|---|---|---|
-| `opnSense-FW` | 1 | `08:00:27:D9:B9:23` | NAT | WAN |
-| `opnSense-FW` | 2 | `08:00:27:FB:A7:3F` | Internal Network | IT Management / zone 10 (target mapping) |
-| `windows-server-2025` | 1 | `08:00:27:EB:9C:CD` | Internal Network | Servers / zone 30 |
-| `ubunu-server` | 1 | `08:00:27:C4:76:FC` | Internal Network | Servers / zone 30 |
-| `windows-client` | 1 | `08:00:27:D3:61:78` | Internal Network | Employees / zone 20 |
-| `kali-linux` (user-reported current name) | 1 | `08:00:27:5A:87:BC` | Internal Network | Isolated Security Lab / zone 60 |
+## 3. Verified OPNsense VirtualBox Adapter Inventory
 
-**MAC address handling:** The colon-separated values above are the same six-byte MAC addresses supplied by the project owner, reformatted for readability. Match them against the VirtualBox Adapter > Advanced > MAC Address field.
+Virtual NIC model: Intel PRO/1000 MT Desktop (82540EM). The adapter numbers, MAC addresses, attachment types and exact Internal Network names below were supplied from `VBoxManage showvminfo "opnSense-FW"`.
 
-**Important outstanding verification:** The supplied data does not include the exact Internal Network name attached to each endpoint, nor the MAC addresses for OPNsense Adapters 3–7. It therefore does not yet prove that all six target zones are connected to OPNsense. The supplied OPNsense inventory identifies only Adapter 1 (NAT) and Adapter 2 (Internal Network).
-
-## 3. Additional VM Found in VBoxManage Evidence
-
-The committed `VBoxManage list VMs.txt` also lists `android-Client`. This VM is not currently one of the five core project VMs and has no supplied MAC address or approved zone assignment.
-
-Do not connect it to the IT Management zone or any other zone by assumption. Either document it as an auxiliary test endpoint with a deliberate zone assignment, or leave it powered off/disconnected from the lab until its role is defined.
-
-The same committed VBoxManage output lists Kali as `kali-linux-2026.2-virtualbox-amd64`, while the project owner now reports the chosen VM name as `kali-linux`. Re-run `VBoxManage list vms` and replace the evidence file with current output to resolve this discrepancy.
-
-## 4. Target OPNsense Adapter Mapping
-
-| VirtualBox adapter | MAC address | Target Internal Network | Zone | Gateway |
+| Adapter | MAC address | VirtualBox attachment | Zone / role | Planned IPv4 |
 |---:|---|---|---|---|
 | 1 | `08:00:27:D9:B9:23` | NAT | WAN | DHCP from VirtualBox NAT |
-| 2 | `08:00:27:FB:A7:3F` | `AMK-IT-MGMT` | IT Management (10) | `10.10.10.1/24` |
-| 3 | Pending | `AMK-EMPLOYEES` | Employees (20) | `10.10.20.1/24` |
-| 4 | Pending | `AMK-SERVERS` | Servers (30) | `10.10.30.1/24` |
-| 5 | Pending | `AMK-DMZ` | DMZ (40) | `10.10.40.1/24` |
-| 6 | Pending | `AMK-MONITORING` | Security Monitoring (50) | `10.10.50.1/24` |
-| 7 | Pending | `AMK-SECURITY-LAB` | Isolated Security Lab (60) | `10.10.60.1/24` |
+| 2 | `08:00:27:FB:A7:3F` | Internal Network `AMK-IT-MGMT` | IT Management (10) | `10.10.10.1/24` |
+| 3 | `08:00:27:6B:F0:40` | Internal Network `AMK-EMPLOYEES` | Employees (20) | `10.10.20.1/24` |
+| 4 | `08:00:27:A3:8E:8B` | Internal Network `AMK-SERVERS` | Servers (30) | `10.10.30.1/24` |
+| 5 | `08:00:27:09:21:17` | Internal Network `AMK-DMZ` | DMZ (40) | `10.10.40.1/24` |
+| 6 | `08:00:27:8D:DD:6E` | Internal Network `AMK-MONITORING` | Security Monitoring (50) | `10.10.50.1/24` |
+| 7 | `08:00:27:B5:1E:D0` | Internal Network `AMK-SECURITY-LAB` | Isolated Security Lab (60) | `10.10.60.1/24` |
 
-Adapters 3–7 and their MAC addresses must be added in VirtualBox while OPNsense is powered off. The target endpoint attachments are:
+All seven OPNsense adapters were reported with cable connected. The MAC addresses are formatted with colons for readability; the original VirtualBox output omits the colons.
 
-| Endpoint | Target Internal Network | Zone |
-|---|---|---|
-| Windows Server 2025 | `AMK-SERVERS` | Servers |
-| Ubuntu Server | `AMK-SERVERS` | Servers |
-| Windows 11 | `AMK-EMPLOYEES` | Employees |
-| Kali Linux | `AMK-SECURITY-LAB` | Isolated Security Lab |
+## 4. Endpoint Virtual NIC Inventory
 
-No current endpoint is assigned to DMZ or Security Monitoring. IT Management is reserved until a management endpoint is deliberately assigned.
+The following endpoint MAC addresses were supplied earlier. Their intended zones are documented, but the latest OPNsense output does not prove each endpoint's actual Internal Network attachment. Verify each endpoint with `VBoxManage showvminfo "<VM name>"` before recording its attachment as verified.
 
-## 5. Staged / Future Assets
+| VM | Adapter | MAC address | Intended Internal Network | Status |
+|---|---:|---|---|---|
+| `windows-server-2025` | 1 | `08:00:27:EB:9C:CD` | `AMK-SERVERS` | Intended; endpoint attachment requires verification |
+| `ubuntu-server` | 1 | `08:00:27:C4:76:FC` | `AMK-SERVERS` | Intended; endpoint attachment requires verification |
+| `windows-client` | 1 | `08:00:27:D3:61:78` | `AMK-EMPLOYEES` | Intended; endpoint attachment requires verification |
+| `kali-linux` | 1 | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Intended; endpoint attachment requires verification |
 
-- Android client: auxiliary VM; role, MAC, and zone assignment pending.
-- Isolated vulnerable targets (e.g., Metasploitable 2, OWASP Juice Shop): deploy only when needed inside `AMK-SECURITY-LAB`.
-- Wazuh monitoring stack: evaluate against available RAM/CPU before deployment.
-- Optional second domain controller / Security Onion: deferred unless hardware headroom and project milestones justify them.
+No endpoint is currently assigned to the IT Management, DMZ or Security Monitoring zones. These zones remain available for future dedicated management, DMZ and monitoring workloads.
+
+## 5. Additional VM
+
+The committed `VBoxManage list VMs.txt` also lists `android-Client`. It is an auxiliary VM, not one of the five core Phase 1 VMs. Its MAC address, purpose and zone assignment are not documented. Keep it disconnected from the lab until a role and zone are deliberately approved.
+
+The current committed VM inventory lists `ubuntu-server` and `kali-linux`. These names supersede older references to `ubunu-server` and `kali-linux-2026.2-virtualbox-amd64`.
+
+## 6. Phase 1 / Phase 2 Boundary
+
+**Verified in Phase 1 from supplied host-side evidence:**
+- OPNsense has seven configured VirtualBox NICs.
+- Adapter 1 is NAT.
+- Adapters 2–7 are attached to the six exact named Internal Networks.
+- MAC addresses and cable-connected status are recorded for all seven OPNsense NICs.
+
+**Still to be implemented and verified in Phase 2:**
+- Map each VirtualBox NIC MAC to its actual OPNsense guest interface name.
+- Assign WAN and the six OPT/LAN interface roles.
+- Configure the six gateway IP addresses.
+- Configure DHCP, DNS, NAT and firewall policy.
+- Verify endpoint attachments and end-to-end segmentation.
+
+A VirtualBox attachment is not proof of a configured OPNsense interface or working routed network.
