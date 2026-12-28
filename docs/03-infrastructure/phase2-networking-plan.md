@@ -1,6 +1,6 @@
 # Phase 2 — Network Infrastructure Implementation
 
-> **Entry status:** The VirtualBox-side OPNsense adapter configuration is now recorded from the owner's `VBoxManage showvminfo` output: Adapter 1 is NAT and Adapters 2–7 are attached to the six exact Internal Network names. Their MAC addresses and cable-connected status are documented. Phase 2 begins with verification of endpoint attachments, then OPNsense guest interface assignment and Layer-3 configuration. Do not treat host-side adapter configuration as proof of a working routed network.
+> **Entry status:** The VirtualBox-side OPNsense adapter configuration is now recorded from the owner's `VBoxManage showvminfo` output: Adapter 1 is NAT and Adapters 2–7 are attached to the six exact Internal Network names. Their MAC addresses and cable-connected status are documented. Phase 2 now proceeds to OPNsense guest interface assignment and Layer-3 configuration. Do not treat host-side adapter configuration as proof of a working routed network.
 
 ## 1. Objective
 
@@ -22,23 +22,23 @@ Implement and validate six routed network zones using OPNsense, with one Virtual
 
 The owner reports that all seven OPNsense adapters use Intel PRO/1000 MT Desktop (82540EM) and have cable connected. The host-side OPNsense mapping is considered verified from the supplied command output.
 
-### Remaining Milestone 2.1 checks
+### Milestone 2.1 evidence and remaining checks
 
-1. Verify the endpoint VM adapter attachments using `VBoxManage showvminfo` or VirtualBox Settings:
+1. Endpoint adapter attachments have now been verified from the supplied `VBoxManage showvminfo` output:
    - Windows Server 2025 and Ubuntu Server → `AMK-SERVERS`
    - Windows 11 → `AMK-EMPLOYEES`
-   - Kali Linux → `AMK-SECURITY-LAB`
+   - Kali Linux (registered VM name `kali-linux-2026.2-virtualbox-amd64`) → `AMK-SECURITY-LAB`
 2. Confirm no endpoint adapter is bridged to the home LAN and no endpoint is attached directly to the OPNsense NAT/WAN adapter.
 3. Record endpoint adapter MAC, attachment type and exact Internal Network name.
-4. Save sanitized command output or screenshots under `evidence/phase2/virtualbox/`.
+2. Save sanitized command output or screenshots under `evidence/phase2/virtualbox/`.
 
 ### Acceptance criteria
 
 - [x] OPNsense Adapters 1–7 are configured as NAT + six separate named Internal Networks, based on supplied `showvminfo` output.
 - [x] MAC addresses and attachment names are recorded for all seven OPNsense adapters.
 - [x] OPNsense adapter type and cable-connected status are recorded from supplied output.
-- [ ] Endpoint attachments are verified against their intended Internal Networks.
-- [ ] No lab endpoint is bridged to the home LAN.
+- [x] Endpoint attachments are verified against their intended Internal Networks.
+- [x] No endpoint in the supplied four-VM endpoint output is bridged to the home LAN; the complete registered VM inventory should still be reviewed.
 - [ ] Sanitized Phase 2 VirtualBox evidence is committed.
 
 ## 3. Milestone 2.2 — Assign and Identify OPNsense Interfaces
