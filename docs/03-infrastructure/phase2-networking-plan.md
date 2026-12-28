@@ -28,9 +28,9 @@ The owner reports that all seven OPNsense adapters use Intel PRO/1000 MT Desktop
    - Windows Server 2025 and Ubuntu Server → `AMK-SERVERS`
    - Windows 11 → `AMK-EMPLOYEES`
    - Kali Linux (registered VM name `kali-linux-2026.2-virtualbox-amd64`) → `AMK-SECURITY-LAB`
-2. Confirm no endpoint adapter is bridged to the home LAN and no endpoint is attached directly to the OPNsense NAT/WAN adapter.
-3. Record endpoint adapter MAC, attachment type and exact Internal Network name.
-2. Save sanitized command output or screenshots under `evidence/phase2/virtualbox/`.
+2. The supplied output shows all four endpoint NICs attached to Internal Networks, not bridged or attached to OPNsense NAT/WAN.
+3. The MAC address, adapter type, cable-connected state and exact Internal Network name are recorded in the asset inventory.
+4. Save sanitized command output or screenshots under `evidence/phase2/virtualbox/`.
 
 ### Acceptance criteria
 
