@@ -6,11 +6,11 @@ Built in Oracle VirtualBox on a laptop with an Intel Core i3-1005G1, 12 GB RAM, 
 
 ## Current Status & Environment
 
-- **Current phase:** Phase 1 architecture and host-side OPNsense adapter mapping are documented. Phase 2 implementation starts with endpoint attachment verification and OPNsense guest interface assignment.
+- **Current phase:** Phase 1 architecture and host-side OPNsense adapter mapping are documented. Phase 2 implementation starts with OPNsense guest interface assignment; the OPNsense and four endpoint VirtualBox adapter attachments have been verified.
 - **Home LAN:** `192.168.1.0/24`. No lab VM should be bridged to this network.
-- **Core VMs:** `opnSense-FW`, `windows-server-2025`, `ubuntu-server`, `windows-client`, and `kali-linux`.
+- **Core VMs:** `opnSense-FW`, `windows-server-2025`, `ubuntu-server`, `windows-client`, and `kali-linux-2026.2-virtualbox-amd64` (documentation alias: `kali-linux`).
 - **OPNsense VirtualBox adapters:** Seven NICs are reported: Adapter 1 NAT; Adapters 2–7 attached respectively to `AMK-IT-MGMT`, `AMK-EMPLOYEES`, `AMK-SERVERS`, `AMK-DMZ`, `AMK-MONITORING`, and `AMK-SECURITY-LAB`. All seven MAC addresses are recorded in the asset inventory.
-- **Verification boundary:** The supplied `showvminfo` output verifies VirtualBox-side OPNsense adapter configuration. OPNsense guest interface assignment, IP configuration, endpoint attachments, DHCP, DNS, NAT and firewall policies still require Phase 2 implementation and testing.
+- **Verification boundary:** The supplied `showvminfo` output verifies VirtualBox-side OPNsense adapter configuration. OPNsense guest interface assignment, IP configuration, DHCP, DNS, NAT and firewall policies still require Phase 2 implementation and testing.
 - **DHCP/DNS target:** OPNsense provides initial DHCP; Windows Server 2025 provides AD-integrated DNS after AD deployment. Windows DHCP is deferred as a later scope-migration exercise.
 
 > With 12 GB RAM and a 2-core / 4-thread CPU, VMs and monitoring workloads are staged rather than run simultaneously. Snapshots are paired with independent backups and restore tests.
