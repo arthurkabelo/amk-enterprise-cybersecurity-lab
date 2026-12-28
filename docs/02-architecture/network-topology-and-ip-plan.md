@@ -8,17 +8,19 @@
 
 ## 2. Authoritative Initial VirtualBox Design
 
-The initial design is **one OPNsense WAN adapter on VirtualBox NAT plus six OPNsense internal-facing adapters**, each attached to a distinct named VirtualBox Internal Network. Internal zones are not attached to a VirtualBox NAT Network.
+The initial design is **one OPNsense WAN adapter on VirtualBox NAT plus six OPNsense internal-facing adapters**, each attached to a distinct named VirtualBox Internal Network.
 
-| VirtualBox adapter | OPNsense role | Internal Network | Zone ID | Subnet | OPNsense gateway |
-|---:|---|---|---:|---|---|
-| 1 | WAN | NAT | — | VirtualBox-managed | DHCP |
-| 2 | IT Management | `AMK-IT-MGMT` | 10 | `10.10.10.0/24` | `10.10.10.1` |
-| 3 | Employees | `AMK-EMPLOYEES` | 20 | `10.10.20.0/24` | `10.10.20.1` |
-| 4 | Servers | `AMK-SERVERS` | 30 | `10.10.30.0/24` | `10.10.30.1` |
-| 5 | DMZ | `AMK-DMZ` | 40 | `10.10.40.0/24` | `10.10.40.1` |
-| 6 | Security Monitoring | `AMK-MONITORING` | 50 | `10.10.50.0/24` | `10.10.50.1` |
-| 7 | Isolated Security Lab | `AMK-SECURITY-LAB` | 60 | `10.10.60.0/24` | `10.10.60.1` |
+| VirtualBox adapter | OPNsense role | MAC address | Internal Network | Zone ID | Subnet | OPNsense gateway |
+|---:|---|---|---|---:|---|---|
+| 1 | WAN | `08:00:27:D9:B9:23` | NAT | — | VirtualBox-managed | DHCP |
+| 2 | IT Management | `08:00:27:FB:A7:3F` | `AMK-IT-MGMT` | 10 | `10.10.10.0/24` | `10.10.10.1` |
+| 3 | Employees | `08:00:27:6B:F0:40` | `AMK-EMPLOYEES` | 20 | `10.10.20.0/24` | `10.10.20.1` |
+| 4 | Servers | `08:00:27:A3:8E:8B` | `AMK-SERVERS` | 30 | `10.10.30.0/24` | `10.10.30.1` |
+| 5 | DMZ | `08:00:27:09:21:17` | `AMK-DMZ` | 40 | `10.10.40.0/24` | `10.10.40.1` |
+| 6 | Security Monitoring | `08:00:27:8D:DD:6E` | `AMK-MONITORING` | 50 | `10.10.50.0/24` | `10.10.50.1` |
+| 7 | Isolated Security Lab | `08:00:27:B5:1E:D0` | `AMK-SECURITY-LAB` | 60 | `10.10.60.0/24` | `10.10.60.1` |
+
+**Host-side status:** The owner supplied `VBoxManage showvminfo "opnSense-FW"` output showing these seven adapters, MAC addresses, exact attachment names and cable-connected state. This verifies the VirtualBox configuration. OPNsense guest interface names, interface assignments and IP addresses remain Phase 2 work.
 
 The IDs 10–60 are logical zone identifiers at this stage. Because each zone has its own VirtualBox Internal Network and OPNsense interface, 802.1Q VLAN tagging is not currently required or implied.
 
@@ -63,32 +65,25 @@ The address assignments above are planned values. Confirm that they are unused b
 - OPNsense Unbound can resolve/forward DNS for non-domain zones. If OPNsense must resolve the internal AD namespace, configure a one-way domain override to the Windows DNS server and keep the Windows DNS external forwarders pointed upstream.
 - DHCP options must advertise the DNS server appropriate to each zone's role.
 
-## 5. Current Adapter Evidence vs Target State
+## 5. Endpoint Placement — Target State
 
-The owner supplied these virtual NIC MAC addresses:
-
-| VM / adapter | MAC address | Attachment type supplied | Intended zone |
+| Endpoint | MAC address | Target Internal Network | Zone |
 |---|---|---|---|
-| OPNsense Adapter 1 | `08:00:27:D9:B9:23` | NAT | WAN |
-| OPNsense Adapter 2 | `08:00:27:FB:A7:3F` | Internal Network | IT Management (10), target |
-| Windows Server 2025 Adapter 1 | `08:00:27:EB:9C:CD` | Internal Network | Servers (30) |
-| Ubuntu Server Adapter 1 | `08:00:27:C4:76:FC` | Internal Network | Servers (30) |
-| Windows 11 Adapter 1 | `08:00:27:D3:61:78` | Internal Network | Employees (20) |
-| Kali Linux Adapter 1 | `08:00:27:5A:87:BC` | Internal Network | Isolated Security Lab (60) |
+| Windows Server 2025 | `08:00:27:EB:9C:CD` | `AMK-SERVERS` | Servers |
+| Ubuntu Server | `08:00:27:C4:76:FC` | `AMK-SERVERS` | Servers |
+| Windows 11 | `08:00:27:D3:61:78` | `AMK-EMPLOYEES` | Employees |
+| Kali Linux | `08:00:27:5A:87:BC` | `AMK-SECURITY-LAB` | Isolated Security Lab |
 
-The exact Internal Network names currently attached to endpoint NICs were not included with the MAC list. The intended zones above are target placements, not verified attachment names.
-
-Only two OPNsense adapters have been reported. The six-zone routed design requires six internal-facing OPNsense adapters (Adapters 2–7). MAC addresses for Adapters 3–7 remain pending. One internal OPNsense NIC cannot route six separate Layer-2 zones. Capture all OPNsense adapter MACs and exact Internal Network names before treating the six-zone topology as deployed.
-
-The VBoxManage inventory also lists an auxiliary `android-Client` VM. Its MAC and intended zone have not been supplied; leave it unassigned until its role is documented.
+The endpoint MAC addresses were supplied by the owner. Their exact attachment names must still be verified using each endpoint's VirtualBox settings or `VBoxManage showvminfo`; do not infer attachment from MAC address alone.
 
 ## 6. Diagram & Change Control
 
 - Editable source: [AMK Enterprise Network Topology](../../diagrams/amk-enterprise-network-topology.drawio).
 - Rendered diagram: [AMK Enterprise Network Topology (SVG)](amk-enterprise-network-topology.drawio.svg).
 
-![AMK Technologies target network topology](amk-enterprise-network-topology.svg)
-- Diagram is a target-state design; do not interpret it as proof that the adapters or interfaces have been configured.
+![AMK Technologies target network topology](amk-enterprise-network-topology.drawio.svg)
+
+- Diagram is a target-state design; do not interpret it as proof that OPNsense guest interfaces, IP addresses or firewall rules have been configured.
 - The older `diagrams/network topology (simplified).drawio` artifact is a previous simplified draft; use the new `amk-enterprise-network-topology.drawio` as the authoritative editable source.
-- Record actual adapter attachment, MAC address, OPNsense interface name, assigned IP, and validation evidence during Phase 2.
+- Record actual OPNsense interface names, assigned IPs and validation evidence during Phase 2.
 - Keep vulnerable targets isolated from `192.168.1.0/24`.
