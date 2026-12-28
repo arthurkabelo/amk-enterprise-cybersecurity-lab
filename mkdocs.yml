@@ -1,7 +1,28 @@
 site_name: AMK Enterprise Cybersecurity Lab
-repo_name: amk-enterprise-cybersecurity-lab
+site_description: Enterprise-style cybersecurity, network infrastructure and systems administration lab portfolio.
+site_url: https://arthurkabelo.github.io/amk-enterprise-cybersecurity-lab/
+repo_name: arthurkabelo/amk-enterprise-cybersecurity-lab
+repo_url: https://github.com/arthurkabelo/amk-enterprise-cybersecurity-lab
+edit_uri: edit/main/docs/
+
 theme:
   name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
 
 nav:
   - Home: index.md
@@ -13,7 +34,7 @@ nav:
   - Architecture:
       - Hardware Constraints: 02-architecture/hardware-constraints.md
       - Enterprise Architecture: 02-architecture/architecture-overview.md
-      - VirtualBox Networking & VLANs: 02-architecture/virtualbox-networking.md
+      - VirtualBox Networking: 02-architecture/virtualbox-networking.md
       - Network Topology & IP Plan: 02-architecture/network-topology-and-ip-plan.md
       - Asset Inventory: 02-architecture/asset-inventory.md
   - Network Infrastructure:
