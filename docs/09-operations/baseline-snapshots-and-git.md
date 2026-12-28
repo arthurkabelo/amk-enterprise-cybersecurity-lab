@@ -38,7 +38,7 @@ $VBox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 & $VBox snapshot "windows-server-2025" list
 & $VBox snapshot "ubuntu-server" list
 & $VBox snapshot "windows-client" list
-& $VBox snapshot "kali-linux" list
+& $VBox snapshot "kali-linux-2026.2-virtualbox-amd64" list
 ```
 
 Save the command output as text under `evidence/phase1/snapshots/`. The snapshot-list output is stronger machine-readable evidence than a VM registration list, but it complements rather than replaces screenshots of the VirtualBox snapshot tree.
@@ -51,12 +51,12 @@ The committed `VBoxManage list VMs.txt` records these registered VMs:
 - `ubuntu-server`
 - `android-Client` (auxiliary VM)
 - `opnSense-FW`
-- `kali-linux`
+- `kali-linux-2026.2-virtualbox-amd64` (documentation alias: `kali-linux`)
 - `windows-server-2025`
 
-The current evidence therefore agrees with the owner's chosen Kali name `kali-linux` and Ubuntu VM name `ubuntu-server`. Older documentation references to `ubunu-server` and `kali-linux-2026.2-virtualbox-amd64` are obsolete.
+The registered Kali VM name is `kali-linux-2026.2-virtualbox-amd64`; `kali-linux` is the owner's shorter documentation alias. Use the full registered name in VBoxManage commands unless the VM is renamed.
 
-Five screenshot files are present in the repository, but their filenames alone do not prove that the snapshot tree and snapshot names are readable in each image. The actual image contents and snapshot-list output have not been verified in this review. Do not mark snapshot evidence complete until those checks are performed.
+Five screenshot files are present in the repository, but their filenames alone do not prove that the snapshot tree and snapshot names are readable in each image. The actual image contents have not been verified, and the latest terminal excerpt did not include the snapshot-list command results. Do not mark snapshot evidence complete until those checks are performed.
 
 ### Snapshot evidence log
 
@@ -66,7 +66,7 @@ Five screenshot files are present in the repository, but their filenames alone d
 | `windows-server-2025` | `windows-server-2025-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
 | `ubuntu-server` | `ubuntu-server-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
 | `windows-client` | `windows-client-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
-| `kali-linux` | `kali-linux-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
+| `kali-linux-2026.2-virtualbox-amd64` | `kali-linux-baseline.png` | Verify from image / snapshot-list output | Screenshot present; contents not verified |
 
 Do not claim snapshot names or creation dates from filenames. If an image does not show the snapshot tree and snapshot name, recapture it. The extra `android-Client` VM is not one of the five core Phase 1 assets; document its purpose separately.
 
