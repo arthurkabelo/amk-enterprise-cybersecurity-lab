@@ -69,7 +69,7 @@ The committed `VBoxManage list VMs.txt` records these registered VMs:
 
 The registered Kali VM name is `kali-linux-2026.2-virtualbox-amd64`; `kali-linux` is the owner's shorter documentation alias. Use the full registered name in VBoxManage commands unless the VM is renamed.
 
-Five screenshot files are present in the repository, but their filenames alone do not prove that the snapshot tree and snapshot names are readable in each image. The actual image contents have not been verified, and the latest terminal excerpt did not include the snapshot-list command results. Snapshot existence is verified by the supplied command output. Restore testing and visual screenshot-content verification remain separate evidence tasks.
+Five screenshot files are present in the repository, but their filenames alone do not prove that the snapshot tree and snapshot names are readable in each image. The actual image contents have not been verified. Snapshot existence is verified by the supplied command output. Restore testing and visual screenshot-content verification remain separate evidence tasks.
 
 ### Snapshot evidence log
 
