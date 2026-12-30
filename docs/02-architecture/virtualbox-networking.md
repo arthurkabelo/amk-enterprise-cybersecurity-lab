@@ -38,7 +38,7 @@ The owner supplied the output of:
 | 6 | `08:00:27:8D:DD:6E` | Internal Network `AMK-MONITORING` | Security Monitoring | `10.10.50.1/24` |
 | 7 | `08:00:27:B5:1E:D0` | Internal Network `AMK-SECURITY-LAB` | Isolated Security Lab | `10.10.60.1/24` |
 
-All seven adapters were reported with cable connected and type 82540EM (Intel PRO/1000 MT Desktop). This is host-side VirtualBox evidence. The OPNsense guest still needs interface assignment and IP configuration in Phase 2.
+All seven adapters were reported with cable connected and type 82540EM (Intel PRO/1000 MT Desktop). This is host-side VirtualBox evidence. OPNsense console output confirms guest interfaces em0–em6 match these MACs and are assigned WAN/LAN/OPT1–OPT5 respectively. WAN currently receives 10.0.2.15/24 by DHCP; LAN em1 still has 192.168.1.1/24 and OPT1–OPT5 are not yet addressed. The six target gateway addresses remain pending.
 
 **Interface-assignment caveat:** VirtualBox Adapter 2 does not guarantee that OPNsense will call the NIC `em1`, `vtnet1`, or another specific name. NIC naming depends on guest enumeration and driver/model. Match each guest interface to the MAC address shown in OPNsense before assigning WAN/OPT roles. Do not assume interface names from adapter numbers.
 
