@@ -1,6 +1,6 @@
 # Phase 2 — Network Infrastructure Implementation
 
-> **Current status:** Milestone 2.1 and guest-side interface identification in Milestone 2.2 are verified. OPNsense interfaces em0–em6 have been matched to the VirtualBox adapters by MAC address. Role assignment and IP configuration remain pending.
+> **Current status:** Milestone 2.1 and OPNsense interface assignment are verified. Guest interfaces em0–em6 are matched to VirtualBox adapters by MAC address and assigned to WAN/LAN/OPT1–OPT5. WAN has DHCP address 10.0.2.15/24. LAN (em1) still has 192.168.1.1/24; the six target internal gateway addresses are not yet configured. Next action: configure interface IPv4 addresses from the OPNsense console.
 
 ## 1. Objective
 
@@ -35,7 +35,7 @@ The supplied four endpoint NICs are attached to Internal Networks, not bridged. 
 - [x] Four core endpoint attachments verified.
 - [x] Snapshot-list output confirms baseline snapshots for all five core VMs.
 - [ ] Sanitized Phase 2 VirtualBox and OPNsense console evidence committed under evidence/phase2/.
-- [ ] OPNsense interface roles assigned and six gateway addresses configured.
+- [x] OPNsense interface roles assigned (WAN em0, LAN em1, OPT1–OPT5 em2–em6).\n- [ ] Six target gateway addresses configured and verified.
 - [ ] Auxiliary android-Client role/attachment documented or explicitly excluded.
 
 ## 3. Milestone 2.2 — OPNsense Interface Assignment
