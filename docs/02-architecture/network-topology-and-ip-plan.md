@@ -20,7 +20,7 @@ The initial design is **one OPNsense WAN adapter on VirtualBox NAT plus six OPNs
 | 6 | Security Monitoring | `08:00:27:8D:DD:6E` | `AMK-MONITORING` | 50 | `10.10.50.0/24` | `10.10.50.1` |
 | 7 | Isolated Security Lab | `08:00:27:B5:1E:D0` | `AMK-SECURITY-LAB` | 60 | `10.10.60.0/24` | `10.10.60.1` |
 
-**Host-side status:** The owner supplied `VBoxManage showvminfo "opnSense-FW"` output showing these seven adapters, MAC addresses, exact attachment names and cable-connected state. This verifies the VirtualBox configuration. OPNsense guest interface names, interface assignments and IP addresses remain Phase 2 work.
+**Host-side status:** The owner supplied `VBoxManage showvminfo "opnSense-FW"` output showing these seven adapters, MAC addresses, exact attachment names and cable-connected state. This verifies the VirtualBox configuration. OPNsense console output confirms em0–em6 match the MACs and have been assigned WAN/LAN/OPT1–OPT5. WAN is DHCP 10.0.2.15/24. LAN em1 still has 192.168.1.1/24 and OPT1–OPT5 have no IPv4 addresses; target gateway configuration remains in progress.
 
 The IDs 10–60 are logical zone identifiers at this stage. Because each zone has its own VirtualBox Internal Network and OPNsense interface, 802.1Q VLAN tagging is not currently required or implied.
 
