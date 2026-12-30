@@ -6,11 +6,11 @@ Built in Oracle VirtualBox on a laptop with an Intel Core i3-1005G1, 12 GB RAM, 
 
 ## Current Status & Environment
 
-- **Current phase:** Phase 2 — Network Infrastructure Implementation. OPNsense guest interfaces em0–em6 have been identified and matched to VirtualBox adapters by MAC address. Interface role assignment and gateway IP configuration are next.
+- **Current phase:** Phase 2 — Network Infrastructure Implementation. OPNsense guest interfaces em0–em6 have been identified and assigned: WAN em0, LAN em1, and OPT1–OPT5 em2–em6. WAN has DHCP address 10.0.2.15/24. LAN still has 192.168.1.1/24; replacing it and configuring the six 10.10.x.1/24 gateway addresses is the next task.
 - **Home LAN:** `192.168.1.0/24`. No lab VM should be bridged to this network.
 - **Core VMs:** `opnSense-FW`, `windows-server-2025`, `ubuntu-server`, `windows-client`, and `kali-linux-2026.2-virtualbox-amd64` (documentation alias: `kali-linux`).
 - **OPNsense VirtualBox adapters:** Seven NICs are reported: Adapter 1 NAT; Adapters 2–7 attached respectively to `AMK-IT-MGMT`, `AMK-EMPLOYEES`, `AMK-SERVERS`, `AMK-DMZ`, `AMK-MONITORING`, and `AMK-SECURITY-LAB`. All seven MAC addresses are recorded in the asset inventory.
-- **Current OPNsense state observed:** WAN (em0) has DHCP address 10.0.2.15/24. LAN (em1) currently has 192.168.1.1/24 and must be changed to the target Management gateway 10.10.10.1/24. DHCP, DNS, NAT and firewall policies remain to be implemented and tested.
+- **Current OPNsense state observed:** WAN (em0) has DHCP address 10.0.2.15/24. Interface roles are assigned, but LAN (em1) still has 192.168.1.1/24 and OPT1–OPT5 have no IPv4 addresses in the latest console output. Configure the planned gateways 10.10.10.1/24 through 10.10.60.1/24 next. DHCP, DNS, NAT and firewall policies remain to be implemented and tested.
 - **DHCP/DNS target:** OPNsense provides initial DHCP; Windows Server 2025 provides AD-integrated DNS after AD deployment. Windows DHCP is deferred as a later scope-migration exercise.
 
 > With 12 GB RAM and a 2-core / 4-thread CPU, VMs and monitoring workloads are staged rather than run simultaneously. Snapshots are paired with independent backups and restore tests.
